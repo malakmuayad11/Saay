@@ -108,6 +108,7 @@ export default function GroupCard({ group, onDelete }: GroupCardProps) {
   return (
     <ComponentCard
       title={group.groupName}
+      to={`/group/${group.groupId}`}
       desc={
         group.groupDescription
           ? `${group.groupDescription} - ${t("groups.memberCount", {

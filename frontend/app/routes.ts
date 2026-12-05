@@ -9,6 +9,7 @@ export default [
   route("invitation-confirm", "routes/invitation-confirm.tsx"),
   route("notConfirmed", "routes/notConfirmed.tsx"),
   route("reset-password", "routes/forgetPassword.tsx"),
+  route("group/:groupId", "routes/group.tsx"),
 
   route("dashboard", "routes/dashboard.tsx", [
     index("routes/home.tsx"),

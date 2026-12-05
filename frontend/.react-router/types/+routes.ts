@@ -32,6 +32,11 @@ type Pages = {
   "/reset-password": {
     params: {};
   };
+  "/group/:groupId": {
+    params: {
+      "groupId": string;
+    };
+  };
   "/dashboard": {
     params: {};
   };
@@ -60,7 +65,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/signin" | "/signup" | "/confirm" | "/invitation-confirm" | "/notConfirmed" | "/reset-password" | "/dashboard" | "/dashboard/goals" | "/dashboard/tasks" | "/dashboard/habits" | "/dashboard/groups" | "/dashboard/settings" | "/*";
+    page: "/" | "/signin" | "/signup" | "/confirm" | "/invitation-confirm" | "/notConfirmed" | "/reset-password" | "/group/:groupId" | "/dashboard" | "/dashboard/goals" | "/dashboard/tasks" | "/dashboard/habits" | "/dashboard/groups" | "/dashboard/settings" | "/*";
   };
   "routes/landing.tsx": {
     id: "routes/landing";
@@ -89,6 +94,10 @@ type RouteFiles = {
   "routes/forgetPassword.tsx": {
     id: "routes/forgetPassword";
     page: "/reset-password";
+  };
+  "routes/group.tsx": {
+    id: "routes/group";
+    page: "/group/:groupId";
   };
   "routes/dashboard.tsx": {
     id: "routes/dashboard";
@@ -133,6 +142,7 @@ type RouteModules = {
   "routes/invitation-confirm": typeof import("./app/routes/invitation-confirm.tsx");
   "routes/notConfirmed": typeof import("./app/routes/notConfirmed.tsx");
   "routes/forgetPassword": typeof import("./app/routes/forgetPassword.tsx");
+  "routes/group": typeof import("./app/routes/group.tsx");
   "routes/dashboard": typeof import("./app/routes/dashboard.tsx");
   "routes/home": typeof import("./app/routes/home.tsx");
   "routes/goals": typeof import("./app/routes/goals.tsx");

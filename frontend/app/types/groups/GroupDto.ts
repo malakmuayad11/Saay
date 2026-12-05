@@ -5,6 +5,8 @@ export interface GroupDto {
   isRequestedUserOwner: boolean;
   groupName: string;
   groupDescription: string | null;
+  challengesCount: number;
   membersCount: number;
+  challengesIDs: number[];
   members: MemberDto[];
 }

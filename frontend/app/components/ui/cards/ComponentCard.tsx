@@ -1,5 +1,8 @@
+import { Link } from "react-router";
+
 interface ComponentCardProps {
   title: string;
+  to?: string;
   children: React.ReactNode;
   className?: string; // Additional custom classes for styling
   desc?: string; // Description text
@@ -7,6 +10,7 @@ interface ComponentCardProps {
 
 const ComponentCard: React.FC<ComponentCardProps> = ({
   title,
+  to,
   children,
   className = "",
   desc = "",
@@ -17,9 +21,18 @@ const ComponentCard: React.FC<ComponentCardProps> = ({
     >
       {/* Card Header */}
       <div className="px-6 py-5 flex justify-between">
-        <h3 className="text-xl font-bold text-gray-800 dark:text-white/90">
-          {title}
-        </h3>
+        {to ? (
+          <Link
+            className="underline hover:cursor-pointer transition-colors text-xl font-bold text-gray-800 dark:text-white/90 hover:text-brand-500 dark:hover:text-brand-400"
+            to={to}
+          >
+            {title + " ↗"}
+          </Link>
+        ) : (
+          <h3 className="text-xl font-bold text-gray-800 dark:text-white/90">
+            {title}
+          </h3>
+        )}
         {desc && (
           <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
             {desc}

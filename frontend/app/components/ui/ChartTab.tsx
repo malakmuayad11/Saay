@@ -5,7 +5,7 @@ import { t } from "i18next";
 type ChartTabProps = {
   onOptionOneSelected: () => void;
   onOptionTwoSelected: () => void;
-  onOptionThreeSelected: () => void;
+  onOptionThreeSelected?: () => void;
 };
 
 export type Option = "optionOne" | "optionTwo" | "optionThree";
@@ -36,7 +36,7 @@ const ChartTab: React.FC<ChartTabProps> = ({
       return;
     }
     setSelected("optionThree");
-    onOptionThreeSelected();
+    if (onOptionThreeSelected) onOptionThreeSelected();
   }
 
   return (
@@ -60,14 +60,16 @@ const ChartTab: React.FC<ChartTabProps> = ({
         {t("tasks.tomorrow")}
       </button>
 
-      <button
-        onClick={() => handleOptionSelected("optionThree")}
-        className={`w-full rounded-md px-3 py-2 text-theme-sm font-medium hover:text-gray-900 dark:hover:text-white ${getButtonClass(
-          "optionThree",
-        )}`}
-      >
-        {t("tasks.thisWeek")}
-      </button>
+      {onOptionThreeSelected && (
+        <button
+          onClick={() => handleOptionSelected("optionThree")}
+          className={`w-full rounded-md px-3 py-2 text-theme-sm font-medium hover:text-gray-900 dark:hover:text-white ${getButtonClass(
+            "optionThree",
+          )}`}
+        >
+          {t("tasks.thisWeek")}
+        </button>
+      )}
     </div>
   );
 };

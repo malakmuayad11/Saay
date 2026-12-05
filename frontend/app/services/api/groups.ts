@@ -43,7 +43,7 @@ export async function acceptGroupInvitation(
 export async function getUserGroups(
   userId: number,
 ): Promise<GroupDto[] | string> {
-  const url: URL = new URL(`api/saay/groups/${userId}`, Base_URL);
+  const url: URL = new URL(`api/saay/groups/users/${userId}`, Base_URL);
 
   const options: RequestInit = {
     method: "GET",
@@ -154,4 +154,33 @@ export async function addGroup(
   }
 
   return (await response.json()) as number;
+}
+
+export async function getGroupById(
+  groupId: number,
+): Promise<GroupDto | string> {
+  const url: URL = new URL(`api/saay/groups/${groupId}`, Base_URL);
+
+  const options: RequestInit = {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+  const response = await apiFetch(url, options);
+
+  if (typeof response === "string") {
+    return response;
+  }
+
+  if (response.status === 404) {
+    return "Group not found.";
+  }
+
+  if (!response.ok) {
+    return "An error occurred. Please try again later.";
+  }
+
+  return (await response.json()) as GroupDto;
 }
