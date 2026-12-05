@@ -101,7 +101,7 @@ namespace Saay.API.Controllers
         }
 
         [Authorize]
-        [HttpGet("{userId}")]
+        [HttpGet("users/{userId}")]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -153,6 +153,21 @@ namespace Saay.API.Controllers
                 return StatusCode(500, "An error occurred while deleting the group.");
 
             return Ok(result);
+        }
+
+        [Authorize]
+        [HttpGet("{groupId}")]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<IActionResult> GetGroupById(int groupId)
+        {
+            GroupDto? group = await _groupService.GetGroupByIdAsync(groupId);
+            if (group == null)
+                return NotFound("Group not found");
+            return Ok(group);
         }
     }
 }

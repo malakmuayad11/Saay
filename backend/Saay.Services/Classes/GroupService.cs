@@ -106,5 +106,13 @@ namespace Saay.Services.Classes
         }
 
         public Task<bool?> DeleteGroupAsync(int groupId) => _groupRepository.DeleteGroup(groupId);
+
+        public Task<bool> DoesGroupExist(int groupId) => _groupRepository.DoesGroupExist(groupId);
+
+        public async Task<GroupDto?> GetGroupByIdAsync(int groupId)
+        {
+            if(!await _groupRepository.DoesGroupExist(groupId)) return null;
+            return await _groupRepository.GetGroupByIdAsync(groupId);
+        }
     }
 }

@@ -80,6 +80,8 @@ namespace Saay.Extensions
             services.AddScoped<IGroupService, GroupService>();
             services.AddScoped<IUserGroupService, UserGroupService>();
             services.AddScoped<IGroupInvitationTokenService, GroupInvitationTokenService>();
+            services.AddScoped<IChallengeService, ChallengeService>();
+            services.AddScoped<IUserChallengeService, UserChallengeService>();
 
             return services;
         }
@@ -99,6 +101,8 @@ namespace Saay.Extensions
             services.AddScoped<IGroupRepository, GroupRepository>();
             services.AddScoped<IUserGroupRepository, UserGroupRepository>();
             services.AddScoped<IGroupInvitationTokenRepository, GroupInvitationTokenRepository>();
+            services.AddScoped<IChallengeRepository, ChallengeRepository>();
+            services.AddScoped<IUserChallengeRepository, UserChallengeRepository>();
 
             return services;
         }

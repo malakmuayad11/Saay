@@ -12,5 +12,9 @@ namespace Saay.Repository.Interfaces
         public Task<List<GroupDto>> GetUserGroupsAsync(int userId);
 
         public Task<bool?> DeleteGroup(int groupId);
+
+        public Task<bool> DoesGroupExist(int groupId);
+        
+        public Task<GroupDto> GetGroupByIdAsync(int groupId);  
     }
 }

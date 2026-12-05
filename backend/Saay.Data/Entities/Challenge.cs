@@ -13,5 +13,8 @@ public class Challenge
     public DateOnly EndDate { get; set; }
 
     public int GroupId { get; set; }
+
     public Group Group { get; set; } = null!;
+
+    public virtual ICollection<UserChallenge> UsersChallenges { get; set; } = new List<UserChallenge>();
 }

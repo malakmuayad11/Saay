@@ -22,7 +22,7 @@ public partial class SaayContext : DbContext
 
     public virtual DbSet<Habit> Habits { get; set; }
 
-    public DbSet<HabitLog> HabitsLogs { get; set; }
+    public virtual DbSet<HabitLog> HabitsLogs { get; set; }
 
     public virtual DbSet<Saay.Data.Entities.Task> Tasks { get; set; }
 
@@ -30,9 +30,9 @@ public partial class SaayContext : DbContext
 
     public virtual DbSet<User> Users { get; set; }
 
-    public DbSet<EmailConfirmationToken> EmailConfirmationTokens { get; set; }
+    public virtual DbSet<EmailConfirmationToken> EmailConfirmationTokens { get; set; }
 
-    public DbSet<PasswordResetToken> PasswordResetTokens { get; set; }
+    public virtual DbSet<PasswordResetToken> PasswordResetTokens { get; set; }
 
     public virtual DbSet<Group> Groups { get; set; }
 
@@ -40,7 +40,11 @@ public partial class SaayContext : DbContext
 
     public virtual DbSet<Challenge> Challenges { get; set; }
 
-    public DbSet<GroupInvitationToken> GroupInvitationTokens { get; set; }
+    public virtual DbSet<GroupInvitationToken> GroupInvitationTokens { get; set; }
+
+    public virtual DbSet<UserChallenge> UsersChallenges { get; set; }
+
+    public virtual DbSet<UserChallengeLog> UsersChallengesLogs { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -360,6 +364,68 @@ public partial class SaayContext : DbContext
                 .HasForeignKey(e => e.GroupId)
                 .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("FK_GroupInvitationTokens_Groups");
+        });
+
+        modelBuilder.Entity<UserChallenge>(entity =>
+        {
+            entity.ToTable("UsersChallenges");
+
+            entity.HasKey(e => e.UserChallengeId)
+                .HasName("PK_UsersChallenges");
+
+            entity.Property(e => e.UserChallengeId)
+                .ValueGeneratedOnAdd();
+
+            entity.Property(e => e.UserId)
+                .HasColumnName("UserID");
+
+            entity.Property(e => e.JoinedAt)
+                .HasColumnType("date")
+                .HasDefaultValueSql("CAST(GETDATE() AS DATE)")
+                .ValueGeneratedOnAdd();
+
+            entity.HasIndex(e => new { e.UserId, e.ChallengeId })
+                .IsUnique()
+                .HasDatabaseName("UQ_UsersChallenges_User_Challenge");
+
+            entity.HasOne(e => e.User)
+                .WithMany(u => u.UsersChallenges)
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_UsersChallenges_Users");
+
+            entity.HasOne(e => e.Challenge)
+                .WithMany(c => c.UsersChallenges)
+                .HasForeignKey(e => e.ChallengeId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_UsersChallenges_Challenges");
+        });
+
+        modelBuilder.Entity<UserChallengeLog>(entity =>
+        {
+            entity.ToTable("UsersChallengesLogs", table =>
+                table.HasCheckConstraint(
+                    "CK_UsersChallengesLogs_DayNumber",
+                    "[DayNumber] > 0"));
+
+            entity.HasKey(e => e.LogId)
+                .HasName("PK_UsersChallengesLogs");
+
+            entity.Property(e => e.LogId)
+                .ValueGeneratedOnAdd();
+
+            entity.Property(e => e.IsDone)
+                .HasDefaultValue(false);
+
+            entity.HasIndex(e => new { e.UserChallengeId, e.DayNumber })
+                .IsUnique()
+                .HasDatabaseName("UQ_UsersChallengesLogs_UserChallenge_Day");
+
+            entity.HasOne(e => e.UserChallenge)
+                .WithMany(uc => uc.Logs)
+                .HasForeignKey(e => e.UserChallengeId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_UsersChallengesLogs_UsersChallenges");
         });
 
         OnModelCreatingPartial(modelBuilder);

@@ -8,5 +8,8 @@ namespace Saay.Services.Interfaces
         public Task<bool?> InviteUserToGroup(int groupId, string email);
         public Task<List<GroupDto>> GetUserGroupsAsync(int userId);
         public Task<bool?> DeleteGroupAsync(int groupId);
+        public Task<bool> DoesGroupExist(int groupId);
+
+        public Task<GroupDto?> GetGroupByIdAsync(int groupId);
     }
 }

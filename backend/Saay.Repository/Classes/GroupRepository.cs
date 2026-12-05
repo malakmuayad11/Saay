@@ -65,5 +65,27 @@ namespace Saay.Repository.Classes
                         .ToList()
                 })
                 .ToListAsync();
+
+        public async Task<bool> DoesGroupExist(int groupId) => await _context.Groups.AnyAsync(g => g.GroupId == groupId);
+
+        public async Task<GroupDto> GetGroupByIdAsync(int groupId) =>
+            await _context.Groups
+            .Where(g => g.GroupId == groupId)
+            .Select(g => new GroupDto
+            {
+                GroupId = g.GroupId,
+                GroupName = g.Name,
+                GroupDescription = g.Description,
+                Members = g.UsersGroups
+                    .Select(member => new MemberDto
+                    {
+                        FullName = member.User.FirstName + " " + member.User.LastName,
+                        ProfilePictureUrl = member.User.ProfilePictureUrl,
+                    })
+                    .ToList(),
+                MembersCount = (byte)g.UsersGroups.Count,
+                ChallengesCount = (byte)g.Challenges.Count
+            })
+            .SingleOrDefaultAsync();
     }
 }

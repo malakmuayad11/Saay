@@ -24,5 +24,9 @@ namespace Saay.Repository.Classes
             .AnyAsync(ug => ug.UserId == userId 
             && ug.GroupId == groupId
             && ug.Role == 0);
+
+        public async Task<bool> IsUserInGroupAsync(int userId, int groupId) =>
+            await _context.UsersGroups
+            .AnyAsync(ug => ug.UserId == userId && ug.GroupId == groupId);
     }
 }
