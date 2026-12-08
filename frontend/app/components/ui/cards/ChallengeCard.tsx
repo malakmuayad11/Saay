@@ -4,8 +4,18 @@ import Button from "../button/Button";
 import type { ApexOptions } from "apexcharts";
 import { t } from "i18next";
 import type { ParticipantDto } from "~/types/challenges/ParticipantDto";
+import { useAuth } from "~/context/AuthContext";
+import {
+  getParticipantsByChallengeId,
+  joinChallenge,
+  markChallengeAsCompleted,
+} from "~/services/api/challenges";
+import { useState } from "react";
+import { getPassedDays } from "~/utils/calculations";
+import Alert from "../Alert";
 
 type ChallengeCardProps = {
+  id: number;
   title: string;
   description?: string;
   startDate: string;
@@ -15,6 +25,7 @@ type ChallengeCardProps = {
 };
 
 export default function ChallengeCard({
+  id,
   title,
   description,
   startDate,
@@ -44,7 +55,7 @@ export default function ChallengeCard({
           value: {
             fontSize: "34px",
             fontWeight: "600",
-            offsetY: -35,
+            offsetY: -10,
             color: "#1a3a9a",
             formatter: (val) => `${val}%`,
           },
@@ -59,13 +70,130 @@ export default function ChallengeCard({
     labels: ["Progress"],
   };
 
-  //   { id: 1, name: "Malak Abu Omar", progress: 75, completed: true },
-  //   { id: 2, name: "Ahmed Ali", progress: 50, completed: false },
-  //   { id: 3, name: "Sara Mohamed", progress: 90, completed: true },
-  //   { id: 4, name: "Omar Khaled", progress: 25, completed: false },
-  // ];
+  const currentUserId = useAuth()?.currentUserId;
+  const [participantsState, setParticipantsState] = useState(participants);
+
+  const [overallProgressState, setOverallProgressState] =
+    useState(overallProgress);
+
+  const [feedbackState, setFeedbackState] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
+
+  const [isLoading, setIsLoading] = useState(false);
+
+  const isCurrentUserParticipant =
+    !!currentUserId &&
+    participantsState.some((p) => p.userId === currentUserId);
+
+  const passedDays = Math.max(1, getPassedDays(startDate));
+
+  async function handleJoinChallenge() {
+    if (!currentUserId) {
+      setFeedbackState({
+        type: "error",
+        message: "You must be logged in to join this challenge.",
+      });
+      return;
+    }
+
+    if (isCurrentUserParticipant) return;
+
+    setIsLoading(true);
+    setFeedbackState(null);
+
+    try {
+      const result = await joinChallenge({
+        challengeId: id,
+        userId: currentUserId,
+      });
+
+      if (typeof result === "string") {
+        setFeedbackState({
+          type: "error",
+          message: result,
+        });
+        return;
+      }
+
+      const refreshedParticipants = await getParticipantsByChallengeId(id);
+
+      if (typeof refreshedParticipants === "string") {
+        setFeedbackState({
+          type: "error",
+          message:
+            "You joined successfully, but participants could not be refreshed.",
+        });
+        return;
+      }
+
+      setParticipantsState(refreshedParticipants);
+
+      setFeedbackState({
+        type: "success",
+        message: "You have successfully joined the challenge!",
+      });
+    } catch {
+      setFeedbackState({
+        type: "error",
+        message: "Something went wrong. Please try again.",
+      });
+    } finally {
+      setIsLoading(false);
+      setTimeout(() => setFeedbackState(null), 3000);
+    }
+  }
+
+  async function handleMarkChallengeAsCompleted() {
+    if (!currentUserId) {
+      setFeedbackState({
+        type: "error",
+        message: "You must be logged in to complete this challenge.",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+    setFeedbackState(null);
+
+    try {
+      const result = await markChallengeAsCompleted(id, passedDays);
+
+      if (typeof result === "string") {
+        setFeedbackState({
+          type: "error",
+          message: result,
+        });
+        return;
+      }
+
+      setOverallProgressState(result.overallProgress);
+
+      setParticipantsState((prev) =>
+        prev.map((participant, index) => ({
+          ...participant,
+          progress: result.participantsProgress[index],
+        })),
+      );
+
+      setFeedbackState({
+        type: "success",
+        message: "Today's challenge has been completed successfully!",
+      });
+    } catch {
+      setFeedbackState({
+        type: "error",
+        message: "Something went wrong. Please try again.",
+      });
+    } finally {
+      setIsLoading(false);
+      setTimeout(() => setFeedbackState(null), 3000);
+    }
+  }
+
   return (
-    <ComponentCard title={title} desc={description ?? ""}>
+    <ComponentCard title={title} desc={description ?? ""} className="mb-2">
       <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-gray-600 dark:text-gray-400">
           {description}
@@ -92,7 +220,7 @@ export default function ChallengeCard({
             <div className="h-[180px] w-full max-w-[280px] overflow-hidden">
               <ReactApexChart
                 options={options}
-                series={[overallProgress]}
+                series={[overallProgressState]}
                 type="radialBar"
                 height={240}
               />
@@ -103,8 +231,24 @@ export default function ChallengeCard({
             </p>
 
             <div className="mt-5 w-full">
-              <Button size="md" variant="primary" className="h-11 w-full">
-                Mark today as completed
+              <Button
+                size="md"
+                variant="primary"
+                className="h-11 w-full"
+                disabled={isLoading}
+                onClick={() => {
+                  if (isCurrentUserParticipant) {
+                    void handleMarkChallengeAsCompleted();
+                  } else {
+                    void handleJoinChallenge();
+                  }
+                }}
+              >
+                {isLoading
+                  ? "Please wait..."
+                  : isCurrentUserParticipant
+                    ? "Mark today as completed"
+                    : "Join Challenge"}
               </Button>
             </div>
           </div>
@@ -123,12 +267,12 @@ export default function ChallengeCard({
             </div>
 
             <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
-              {participants.length} Participants
+              {participantsState.length} Participants
             </span>
           </div>
 
           <div className="space-y-5">
-            {participants.map((participant) => (
+            {participantsState.map((participant) => (
               <div key={participant.userId} className="flex items-center gap-3">
                 {/* Avatar */}
                 <img
@@ -164,6 +308,13 @@ export default function ChallengeCard({
           </div>
         </div>
       </div>
+      {feedbackState && (
+        <Alert
+          variant={feedbackState.type === "success" ? "success" : "error"}
+          title={feedbackState.type === "success" ? "Success" : "Error"}
+          message={feedbackState.message}
+        />
+      )}
     </ComponentCard>
   );
 }

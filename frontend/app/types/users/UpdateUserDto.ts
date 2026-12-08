@@ -1,5 +1,5 @@
 export interface UpdateUserDto {
-  userId: number;
+  readonly userId: number;
   firstName: string;
   lastName: string;
   email: string;

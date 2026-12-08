@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, redirect, useSearchParams } from "react-router";
 import { t } from "i18next";
 import Alert from "~/components/ui/Alert";
 import { confirm } from "~/services/api/auth";
@@ -46,6 +46,7 @@ export default function TokenActionPage({ type }: TokenActionPageProps) {
       if (typeof result === "string") {
         setIsConfirmed(false);
         setError(result);
+        if (isInvitation) redirect("/signin");
         return;
       }
 

@@ -1,5 +1,6 @@
 export interface MemberDto {
-  userId: number;
+  readonly userId: number;
   fullName: string;
   profilePictureUrl: string;
+  readonly role: string;
 }

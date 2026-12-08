@@ -1,5 +1,5 @@
 export interface UpdateGoalDto {
-  goalId: number;
+  readonly goalId: number;
   goalCategoryId: number;
   title: string;
   timeFrame: number;

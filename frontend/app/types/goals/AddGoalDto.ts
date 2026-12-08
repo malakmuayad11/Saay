@@ -1,5 +1,5 @@
 interface AddGoalDto {
-  userId: number;
+  readonly userId: number;
   goalCategoryId: number;
   title: string;
   timeFrame: number;

@@ -1,5 +1,5 @@
 export interface AddGroupDto {
-  userId: number;
+  readonly userId: number;
   groupName: string;
   description: string | null;
 }

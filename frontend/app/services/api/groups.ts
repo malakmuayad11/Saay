@@ -69,11 +69,11 @@ export async function getUserGroups(
   return (await response.json()) as GroupDto[];
 }
 
-export async function InviteUserToGroup(
+export async function inviteUserToGroup(
   groupId: number,
   userEmail: string,
-): Promise<GroupDto[] | string> {
-  const url: URL = new URL(`api/saay/groups/invite`, Base_URL);
+): Promise<string | null> {
+  const url = new URL(`api/saay/groups/invite`, Base_URL);
 
   const options: RequestInit = {
     method: "POST",
@@ -92,15 +92,12 @@ export async function InviteUserToGroup(
     return response;
   }
 
-  if (response.status === 404) {
-    return "User with this email is not found.";
-  }
-
   if (!response.ok) {
-    return "An error occurred. Please try again later.";
+    const errorMessage = await response.text();
+    return errorMessage || "An error occurred. Please try again later.";
   }
 
-  return (await response.json()) as GroupDto[];
+  return null;
 }
 
 export async function deleteGroup(groupId: number): Promise<boolean | string> {

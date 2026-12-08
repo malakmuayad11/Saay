@@ -1,6 +1,6 @@
 export interface TaskDto {
-  taskId: number;
-  taskCategoryTitle: string;
+  readonly taskId: number;
+  readonly taskCategoryTitle: string;
   title: string;
   isDone: boolean;
   dueDate: string;

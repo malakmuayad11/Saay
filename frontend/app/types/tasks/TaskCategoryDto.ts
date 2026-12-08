@@ -1,4 +1,4 @@
 export interface TaskCategoryDto {
-  taskCategoryId: number;
-  title: string;
+  readonly taskCategoryId: number;
+  readonly title: string;
 }

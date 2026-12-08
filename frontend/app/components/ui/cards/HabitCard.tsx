@@ -7,6 +7,7 @@ import type { HabitLogDto } from "~/types/habits/HabitLogDto";
 import { getHabitLogs, markHabitAsCompleted } from "~/services/api/habits";
 import Alert from "../Alert";
 import type { HabitDto } from "~/types/habits/HabitDto";
+import { getPassedDays } from "~/utils/calculations";
 
 type HabitCardProps = {
   habit: HabitDto;
@@ -74,20 +75,6 @@ export default function HabitCard({ habit, onHabitDelete }: HabitCardProps) {
       default:
         return 30;
     }
-  }
-
-  function getPassedDays(startDate: string): number {
-    const [year, month, day] = startDate.split("-").map(Number);
-
-    const start = new Date(year, month - 1, day);
-    start.setHours(0, 0, 0, 0);
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const difference = today.getTime() - start.getTime();
-
-    return Math.floor(difference / (1000 * 60 * 60 * 24)) + 1;
   }
 
   const targetDuration = getTargetDuration(habit.targetDuration);

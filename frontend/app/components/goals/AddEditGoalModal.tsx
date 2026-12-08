@@ -20,13 +20,6 @@ type AddEditGoalModalProps = {
   goal: Goal | null;
 };
 
-const timeFrameValues = [
-  { value: "0", key: "Monthly" },
-  { value: "1", key: "Quarterly" },
-  { value: "2", key: "Biannual" },
-  { value: "3", key: "Annually" },
-] as const;
-
 function getTodayDate(): string {
   const today = new Date();
 

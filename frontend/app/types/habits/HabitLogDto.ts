@@ -1,5 +1,5 @@
 export interface HabitLogDto {
-  habitId: number;
+  readonly habitId: number;
   dayNumber: number;
   isDone: boolean;
 }

@@ -1,7 +1,7 @@
 import type { ParticipantDto } from "./ParticipantDto";
 
 export interface ChallengeDto {
-  challengeId: number;
+  readonly challengeId: number;
   title: string;
   description?: string;
   startDate: string;

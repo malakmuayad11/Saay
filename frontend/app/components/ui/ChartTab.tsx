@@ -3,6 +3,9 @@ import { useState } from "react";
 import { t } from "i18next";
 
 type ChartTabProps = {
+  optionOneTitle?: string;
+  optionTwoTitle?: string;
+  optionThreeTitle?: string;
   onOptionOneSelected: () => void;
   onOptionTwoSelected: () => void;
   onOptionThreeSelected?: () => void;
@@ -11,6 +14,9 @@ type ChartTabProps = {
 export type Option = "optionOne" | "optionTwo" | "optionThree";
 
 const ChartTab: React.FC<ChartTabProps> = ({
+  optionOneTitle,
+  optionTwoTitle,
+  optionThreeTitle,
   onOptionOneSelected,
   onOptionTwoSelected,
   onOptionThreeSelected,
@@ -47,7 +53,7 @@ const ChartTab: React.FC<ChartTabProps> = ({
           "optionOne",
         )}`}
       >
-        {t("tasks.today")}
+        {optionOneTitle ?? "Option One"}
       </button>
 
       <button
@@ -57,7 +63,7 @@ const ChartTab: React.FC<ChartTabProps> = ({
           getButtonClass("optionTwo"),
         )}
       >
-        {t("tasks.tomorrow")}
+        {optionTwoTitle ?? "Option Two"}
       </button>
 
       {onOptionThreeSelected && (
@@ -67,7 +73,7 @@ const ChartTab: React.FC<ChartTabProps> = ({
             "optionThree",
           )}`}
         >
-          {t("tasks.thisWeek")}
+          {optionThreeTitle ?? "Option Three"}
         </button>
       )}
     </div>

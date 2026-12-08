@@ -1,6 +1,6 @@
 export interface AddTaskDto {
-  userId: number;
-  taskCategoryId: number;
+  readonly userId: number;
+  readonly taskCategoryId: number;
   title: string;
   repetition: number;
   dueDate: string;

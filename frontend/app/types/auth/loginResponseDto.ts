@@ -1,5 +1,5 @@
 export interface LoginResponseDto {
-  userId: number;
+  readonly userId: number;
   accessToken: string;
   refreshToken: string;
 }

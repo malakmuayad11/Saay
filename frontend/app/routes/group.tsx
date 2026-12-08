@@ -1,10 +1,14 @@
 import { t } from "i18next";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
+import { AddChallengeModal } from "~/components/challenges/AddChallengeModal";
+import InviteModal from "~/components/groups/InviteModal";
+import Badge from "~/components/ui/Badge";
 import Button from "~/components/ui/button/Button";
 import ChallengeCard from "~/components/ui/cards/ChallengeCard";
 import ComponentCard from "~/components/ui/cards/ComponentCard";
 import ChartTab from "~/components/ui/ChartTab";
+import { useAuth } from "~/context/AuthContext";
 import { getChallengesByGroupId } from "~/services/api/challenges";
 import { getGroupById } from "~/services/api/groups";
 import type { ChallengeDto } from "~/types/challenges/ChallengeDto";
@@ -13,20 +17,31 @@ import type { GroupDto } from "~/types/groups/GroupDto";
 export default function Group() {
   const { groupId } = useParams();
   const id = Number(groupId);
+  const [isGroupLoading, setIsGroupLoading] = useState(true);
   const [group, setGroup] = useState<GroupDto>();
   const [challenges, setChallenges] = useState<ChallengeDto[]>([]);
   const [activeTab, setActiveTab] = useState<"members" | "challenges">(
     "members",
   );
+  const [addChallengeModalOpen, setAddChallengeModalOpen] =
+    useState<boolean>(false);
+
+  const [addMemberModalOpen, setAddMemberModalOpen] = useState<boolean>(false);
 
   useEffect(() => {
     let ignore = false;
 
     async function fetchGroup() {
-      const result = await getGroupById(id);
+      setIsGroupLoading(true);
 
-      if (typeof result !== "string" && !ignore) {
-        setGroup(result);
+      try {
+        const result = await getGroupById(id);
+
+        if (!ignore && typeof result !== "string") {
+          setGroup(result);
+        }
+      } finally {
+        if (!ignore) setIsGroupLoading(false);
       }
     }
 
@@ -41,6 +56,14 @@ export default function Group() {
     const result = await getChallengesByGroupId(id);
     if (typeof result === "string") return;
     setChallenges(result);
+  }
+
+  if (isGroupLoading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-white text-gray-500 dark:bg-gray-900 dark:text-gray-400">
+        Loading...
+      </div>
+    );
   }
 
   return (
@@ -59,9 +82,11 @@ export default function Group() {
         >
           {/* Group information */}
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-gray-600 dark:text-gray-400">
-              Group description goes here.
-            </p>
+            {group?.groupDescription && (
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                {group?.groupDescription}
+              </p>
+            )}
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
               {group?.membersCount ?? 0} members · {group?.challengesCount ?? 0}{" "}
               challenges
@@ -69,6 +94,8 @@ export default function Group() {
 
             <div className="mb-6">
               <ChartTab
+                optionOneTitle="Members"
+                optionTwoTitle="Challenges"
                 onOptionOneSelected={() => setActiveTab("members")}
                 onOptionTwoSelected={() => {
                   setActiveTab("challenges");
@@ -77,26 +104,48 @@ export default function Group() {
               />
             </div>
 
-            <Button variant="primary" size="sm">
-              + Add member
-            </Button>
+            {group?.isRequestedUserOwner && (
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setAddChallengeModalOpen(true)}
+                >
+                  + Add Challenge
+                </Button>
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => setAddMemberModalOpen(true)}
+                >
+                  + Add member
+                </Button>
+              </div>
+            )}
           </div>
           <ul>
             <ul>
               {activeTab === "members" &&
                 group?.members.map((m) => (
-                  <li key={m.userId} className="my-2 flex gap-1">
-                    <img
-                      className="h-6 w-6 overflow-hidden rounded-full"
-                      src={
-                        m.profilePictureUrl ??
-                        "/assets/profile-picture-placeholder.png"
-                      }
-                      alt={t("groups.profilePictureAlt", { name: m.fullName })}
-                    />
-                    <p className="text-gray-800 dark:text-white/90">
-                      {m.fullName}
-                    </p>
+                  <li key={m.userId} className="my-2 flex justify-between">
+                    <div className="flex gap-1">
+                      <img
+                        className="h-6 w-6 overflow-hidden rounded-full"
+                        src={
+                          m.profilePictureUrl ??
+                          "/assets/profile-picture-placeholder.png"
+                        }
+                        alt={t("groups.profilePictureAlt", {
+                          name: m.fullName,
+                        })}
+                      />
+                      <p className="text-gray-800 dark:text-white/90">
+                        {m.fullName}
+                      </p>
+                    </div>
+                    <Badge size="sm" variant="solid">
+                      {m.role}
+                    </Badge>
                   </li>
                 ))}
 
@@ -104,6 +153,7 @@ export default function Group() {
                 challenges.map((c) => (
                   <ChallengeCard
                     key={c.challengeId}
+                    id={c.challengeId}
                     title={c.title}
                     startDate={c.startDate}
                     endDate={c.endDate}
@@ -114,6 +164,17 @@ export default function Group() {
                 ))}
             </ul>
           </ul>
+          <AddChallengeModal
+            isOpen={addChallengeModalOpen}
+            groupId={id}
+            onClose={() => setAddChallengeModalOpen(false)}
+            onChallengeAdded={loadChallenges}
+          />
+          <InviteModal
+            isOpen={addMemberModalOpen}
+            groupId={id}
+            onClose={() => setAddMemberModalOpen(false)}
+          />
         </ComponentCard>
       </div>
     </div>

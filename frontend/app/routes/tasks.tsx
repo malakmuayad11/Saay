@@ -262,6 +262,9 @@ export default function Tasks() {
         {/* Tabs */}
         <div className="mb-6">
           <ChartTab
+            optionOneTitle={t("tasks.today")}
+            optionTwoTitle={t("tasks.tomorrow")}
+            optionThreeTitle={t("tasks.thisWeek")}
             onOptionOneSelected={() => void loadTasks("optionOne")}
             onOptionTwoSelected={() => void loadTasks("optionTwo")}
             onOptionThreeSelected={() => void loadTasks("optionThree")}

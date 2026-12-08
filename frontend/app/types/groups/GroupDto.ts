@@ -1,8 +1,8 @@
 import type { MemberDto } from "./MemberDto";
 
 export interface GroupDto {
-  groupId: number;
-  isRequestedUserOwner: boolean;
+  readonly groupId: number;
+  readonly isRequestedUserOwner: boolean;
   groupName: string;
   groupDescription: string | null;
   challengesCount: number;

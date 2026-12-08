@@ -1,5 +1,5 @@
 export interface Goal {
-  goalId: number;
+  readonly goalId: number;
   categoryTitle: string;
   title: string;
   timeFrame: string;

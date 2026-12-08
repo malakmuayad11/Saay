@@ -1,5 +1,5 @@
 export interface AddHabitDto {
-  userId: number;
+  readonly userId: number;
   title: string;
   reasonForHabit: string;
   steps: string;

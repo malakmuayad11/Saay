@@ -1,5 +1,5 @@
 export interface AddChallengeDto {
-  groupId: number;
+  readonly groupId: number;
   title: string;
   description: string | null;
   startDate: string;
