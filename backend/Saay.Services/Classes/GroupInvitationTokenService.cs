@@ -11,10 +11,17 @@ namespace Saay.Services.Classes
 
         private readonly IHashService _hashService;
 
-        public GroupInvitationTokenService(IGroupInvitationTokenRepository groupInvitationTokenRepository, IHashService hashService)
+        private readonly IGroupRepository _groupRepository;
+
+        private readonly IUserRepository _userRepository;
+
+        public GroupInvitationTokenService(IGroupInvitationTokenRepository groupInvitationTokenRepository,
+            IHashService hashService, IGroupRepository groupRepository, IUserRepository userRepository)
         {
             _groupInvitationTokenRepository = groupInvitationTokenRepository;
             _hashService = hashService;
+            _groupRepository = groupRepository;
+            _userRepository = userRepository;
         }
 
         public async Task<int?> AddGroupInvitationTokenAsync(int groupId, int userId, string token) =>
@@ -35,6 +42,16 @@ namespace Saay.Services.Classes
                 return null;
 
             return (groupInvitationToken.GroupId, groupInvitationToken.UserId);
+        }
+
+        public async Task<bool?> HasPendingInvitationAsync(int userId, int groupId)
+        {
+            if(!await _userRepository.DoesUserExist(userId))
+                return null;
+
+            if (!await _groupRepository.DoesGroupExist(groupId)) return null;
+
+            return await _groupInvitationTokenRepository.HasPendingInvitationAsync(userId, groupId);
         }
     }
 }

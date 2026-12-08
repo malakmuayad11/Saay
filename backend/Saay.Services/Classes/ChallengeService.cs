@@ -49,6 +49,12 @@ namespace Saay.Services.Classes
             return await _challengeRepository.GetChallengeGroupIdAsync(challengeId);
         }
 
+        public async Task<ProgressDto> GetChallengeProgressAsync(int challengeId)
+        {
+            if (!await DoesChallengeExistAsync(challengeId)) return null;
+            return await _challengeRepository.GetChallengeProgressAsync(challengeId);
+        }
+
         public async Task<List<ChallengeDto>> GetChallengesByGroupIdAsync(int groupId)
         {
             if(!await _groupService.DoesGroupExist(groupId)) return null;

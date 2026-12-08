@@ -1,11 +1,13 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Saay.Infrastructure.DTOs.ChallengeDTOs;
 using Saay.Services.Interfaces;
 using System.Security.Claims;
 
 namespace Saay.API.Controllers
 {
+    [Authorize]
     [Route("api/saay/challenges")]
     [ApiController]
     public class ChallengesController : ControllerBase
@@ -13,19 +15,22 @@ namespace Saay.API.Controllers
         private readonly IChallengeService _challengeService;
         private readonly ILogger<ChallengesController> _logger;
         private readonly IOwnershipAuthorizationService _ownershipAuthorizationService;
-
         private readonly IUserChallengeService _userChallengeService;   
 
+        private readonly IUserChallengeLogService _userChallengeLogService;
+
         public ChallengesController(IChallengeService challengeService, ILogger<ChallengesController> logger,
-            IOwnershipAuthorizationService ownershipAuthorizationService, IUserChallengeService userChallengeService)
+            IOwnershipAuthorizationService ownershipAuthorizationService, IUserChallengeService userChallengeService,
+            IUserChallengeLogService userChallengeLogService)
         {
             _challengeService = challengeService;
             _logger = logger;
             _ownershipAuthorizationService = ownershipAuthorizationService;
             _userChallengeService = userChallengeService;
+            _userChallengeLogService = userChallengeLogService;
         }
 
-        [Authorize]
+        [EnableRateLimiting("CriticalOpsLimiter")]
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -33,7 +38,7 @@ namespace Saay.API.Controllers
         [ProducesResponseType(StatusCodes.Status500InternalServerError)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status403Forbidden)]
-        public async Task<IActionResult> CreateChallengeAsync(AddChallengeDto addChallengeDto)
+        public async Task<ActionResult<int>> CreateChallengeAsync(AddChallengeDto addChallengeDto)
         {
             string? userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
@@ -53,7 +58,7 @@ namespace Saay.API.Controllers
             return Ok(challengeId);
         }
 
-        [Authorize]
+        [EnableRateLimiting("CriticalOpsLimiter")]
         [HttpPost("join")]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -82,7 +87,7 @@ namespace Saay.API.Controllers
             return Ok(result);
         }
 
-        [Authorize]
+        [EnableRateLimiting("LightOpsLimiter")]
         [HttpGet("{groupId}")]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -95,6 +100,41 @@ namespace Saay.API.Controllers
             if (challenges == null)
                 return NotFound("Group does not exist.");
             return Ok(challenges);
+        }
+
+        [EnableRateLimiting("LightOpsLimiter")]
+        [HttpGet("participants/{challengeId}")]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<ICollection<ParticipantDto>>> GetParticipantsByChallengeIdAsync(int challengeId)
+        {
+            List<ParticipantDto> participants = await _userChallengeService.GetParticipantsByChallengeIdAsync(challengeId);
+            if (participants == null)
+                return NotFound("Challenge does not exist.");
+            return Ok(participants);
+        }
+
+        [EnableRateLimiting("CriticalOpsLimiter")]
+        [HttpPost("mark-completed/{challengeId}/{dayNumber}")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        [ProducesResponseType(StatusCodes.Status429TooManyRequests)]
+        public async Task<IActionResult> MarkChallengeAsCompletedTodayAsync(int challengeId, byte dayNumber)
+        {
+            int userId = int.Parse(
+                User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            (bool? isMarked, string message) result = await _userChallengeLogService.MarkChallengeAsCompletedTodayAsync(challengeId, userId, dayNumber);
+            if (result.isMarked == null)
+                return NotFound("Challenge with the specified ID does not exist.");
+            if (result.isMarked == false)
+                return BadRequest(result.message);
+            return Ok(await _challengeService.GetChallengeProgressAsync(challengeId));
         }
     }
 }

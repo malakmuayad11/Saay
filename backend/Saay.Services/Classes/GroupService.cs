@@ -77,42 +77,61 @@ namespace Saay.Services.Classes
             return await _groupRepository.GetUserGroupsAsync(userId);
         }
 
-        public async Task<bool?> InviteUserToGroup(int groupId, string email)
+        public async Task<(bool? Success, string Message)> InviteUserToGroup(int groupId, string email)
         {
             if (!await _userRepository.DoesEmailExist(email))
-                return null; // User not found
-
-            string userName = await _userRepository.GetNameAsync(email);
-
-            if (userName == null) return null; // User not found
+                return (null, "User not found.");
 
             int userId = await _userRepository.GetUserIdByEmailAsync(email);
 
-            if(userId == null) return null; // User not found
+            if (await _userGroupRepository.IsUserInGroupAsync(userId, groupId))
+                return (false, "User is already a member of this group.");
+
+            if (await _groupInvitationTokenService.HasPendingInvitationAsync(userId, groupId) == true)
+                return (false, "User already has a pending invitation.");
+
+            string userName = await _userRepository.GetNameAsync(email);
+
+            if (userName == null)
+                return (null, "User not found.");
 
             string groupName = await _groupRepository.GetGroupName(groupId);
 
-            if(groupName == null) return null; // Group not found
+            if (groupName == null)
+                return (null, "Group not found.");
 
             string token = _tokenService.GenerateEmailConfirmationToken();
 
-            if(await _groupInvitationTokenService.AddGroupInvitationTokenAsync(groupId, userId, token) == null)
-                return false; // Failed to create token
+            if (await _groupInvitationTokenService.AddGroupInvitationTokenAsync(
+                groupId, userId, token) == null)
+            {
+                return (false, "Failed to create invitation token.");
+            }
 
             string confirmationUrl =
                 $"https://saay.vercel.app/invitation-confirm?token={Uri.EscapeDataString(token)}";
 
-            return await _emailService.SendGroupInvitationAsync(email, "Join a New Group on Saay!", userName, groupName, confirmationUrl);
+            bool emailSent = await _emailService.SendGroupInvitationAsync(
+                email,
+                "Join a New Group on Saay!",
+                userName,
+                groupName,
+                confirmationUrl);
+
+            if (!emailSent)
+                return (false, "Failed to send the invitation email.");
+
+            return (true, "Invitation sent successfully!");
         }
 
         public Task<bool?> DeleteGroupAsync(int groupId) => _groupRepository.DeleteGroup(groupId);
 
         public Task<bool> DoesGroupExist(int groupId) => _groupRepository.DoesGroupExist(groupId);
 
-        public async Task<GroupDto?> GetGroupByIdAsync(int groupId)
+        public async Task<GroupDto?> GetGroupByIdAsync(int groupId, int userId)
         {
             if(!await _groupRepository.DoesGroupExist(groupId)) return null;
-            return await _groupRepository.GetGroupByIdAsync(groupId);
+            return await _groupRepository.GetGroupByIdAsync(groupId, userId);
         }
     }
 }

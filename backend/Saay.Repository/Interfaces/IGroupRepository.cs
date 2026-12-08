@@ -15,6 +15,6 @@ namespace Saay.Repository.Interfaces
 
         public Task<bool> DoesGroupExist(int groupId);
         
-        public Task<GroupDto> GetGroupByIdAsync(int groupId);  
+        public Task<GroupDto> GetGroupByIdAsync(int groupId, int userId);  
     }
 }

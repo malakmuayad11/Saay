@@ -1,11 +1,13 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Saay.Infrastructure.DTOs.GroupDTOs;
 using Saay.Services.Interfaces;
 using System.Security.Claims;
 
 namespace Saay.API.Controllers
 {
+    [Authorize]
     [Route("api/saay/groups")]
     [ApiController]
     public class GroupsController : ControllerBase
@@ -25,7 +27,7 @@ namespace Saay.API.Controllers
             _userGroupService = userGroupService;
         }
 
-        [Authorize]
+        [EnableRateLimiting("CriticalOpsLimiter")]
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -49,7 +51,7 @@ namespace Saay.API.Controllers
             return Ok(groupId);
         }
 
-        [Authorize]
+        [EnableRateLimiting("CriticalOpsLimiter")]
         [HttpPost("invite")]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -61,32 +63,38 @@ namespace Saay.API.Controllers
         {
             string? userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            if (!int.TryParse(userIdClaim, out int userId) ||
-                ! await _ownershipAuthorizationService.IsGroupOwner(User, inviteMemberDto.GroupId))
+            if (!int.TryParse(userIdClaim, out int userId))
+                return Unauthorized();
+
+            if (!await _ownershipAuthorizationService.IsGroupOwner(User, inviteMemberDto.GroupId))
             {
-                _logger.LogWarning("User {userId} attempted to invite a member to a group without ownership.",
-                   userId);
+                _logger.LogWarning(
+                    "User {userId} attempted to invite a member to group {groupId} without ownership.",
+                    userId,
+                    inviteMemberDto.GroupId);
+
                 return Forbid();
             }
 
-            bool? result = await _groupService.InviteUserToGroup(inviteMemberDto.GroupId, inviteMemberDto.UserEmail);
+            var result = await _groupService.InviteUserToGroup(
+                inviteMemberDto.GroupId,
+                inviteMemberDto.UserEmail);
 
-            if (result == null)
-                return NotFound("Member with email is not found");
+            if (result.Success == null)
+                return NotFound(result.Message);
 
-            if(result == false)
-                return StatusCode(500, "An error occurred while inviting the member to the group.");
+            if (result.Success == false)
+                return BadRequest(result.Message);
 
-            return Ok(result);
+            return Ok(result.Message);
         }
 
-        [Authorize]
+        [EnableRateLimiting("CriticalOpsLimiter")]
         [HttpPost("users")]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-
         public async Task<IActionResult> AddUserToGroup(AddMemberDto addMemberDto)
         {
             bool? result = await _userGroupService.AddUserGroupAsync(addMemberDto.Token);
@@ -100,7 +108,7 @@ namespace Saay.API.Controllers
             return Ok(result);
         }
 
-        [Authorize]
+        [EnableRateLimiting("LightOpsLimiter")]
         [HttpGet("users/{userId}")]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -127,7 +135,7 @@ namespace Saay.API.Controllers
             return Ok(groups);
         }
 
-        [Authorize]
+        [EnableRateLimiting("CriticalOpsLimiter")]
         [HttpDelete("{groupId}")]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -155,7 +163,7 @@ namespace Saay.API.Controllers
             return Ok(result);
         }
 
-        [Authorize]
+        [EnableRateLimiting("LightOpsLimiter")]
         [HttpGet("{groupId}")]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -164,7 +172,14 @@ namespace Saay.API.Controllers
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<IActionResult> GetGroupById(int groupId)
         {
-            GroupDto? group = await _groupService.GetGroupByIdAsync(groupId);
+            string? userIdClaim = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (!int.TryParse(userIdClaim, out int userId))
+            {
+                return Unauthorized();
+            }
+
+            GroupDto? group = await _groupService.GetGroupByIdAsync(groupId, userId);
             if (group == null)
                 return NotFound("Group not found");
             return Ok(group);

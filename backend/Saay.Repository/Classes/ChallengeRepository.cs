@@ -2,7 +2,6 @@
 using Saay.Data;
 using Saay.Data.Entities;
 using Saay.Infrastructure.DTOs.ChallengeDTOs;
-using Saay.Infrastructure.DTOs.GroupDTOs;
 using Saay.Repository.Interfaces;
 
 namespace Saay.Repository.Classes
@@ -42,13 +41,43 @@ namespace Saay.Repository.Classes
                         FullName = m.User.FirstName + " " + m.User.LastName,
                         ProfilePictureUrl = m.User.ProfilePictureUrl
                     }).ToList()
-                }).FirstOrDefaultAsync();   
+                }).FirstOrDefaultAsync();
+
+        public async Task<short?> GetChallengeDurationAsync(int challengeId)
+        {
+            Challenge challenge = await _context.Challenges.FindAsync(challengeId);
+            return challenge != null 
+                ? (short?)(challenge.EndDate.DayNumber - challenge.StartDate.DayNumber)
+                : null;
+        }
 
         public async Task<int?> GetChallengeGroupIdAsync(int challengeId) =>
             await _context.Challenges
                 .Where(c => c.ChallengeId == challengeId)
                 .Select(c => (int?)c.GroupId)
                 .FirstOrDefaultAsync();
+
+        public async Task<ProgressDto> GetChallengeProgressAsync(int challengeId)
+        {
+            List<byte> participantsProgress = await _context.UsersChallenges
+                .Where(uc => uc.ChallengeId == challengeId)
+                .Select(uc => (byte)(
+                    uc.Logs.Any()
+                        ? (double)uc.Logs.Count(log => log.IsDone)
+                            / uc.Logs.Count() * 100
+                        : 0
+                ))
+                .ToListAsync();
+
+            return new ProgressDto
+            {
+                ParticipantsProgress = participantsProgress,
+
+                OverallProgress = participantsProgress.Count > 0
+                    ? (byte)participantsProgress.Average(p => (double)p)
+                    : (byte)0
+            };
+        }
 
         public async Task<List<ChallengeDto>> GetChallengesByGroupIdAsync(int groupId)
         {

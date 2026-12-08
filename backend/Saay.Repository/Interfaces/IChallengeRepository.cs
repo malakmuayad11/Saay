@@ -14,5 +14,9 @@ namespace Saay.Repository.Interfaces
         public Task<ChallengeDto> GetChallengeByIdAsync(int challengeId);
 
         public Task<List<ChallengeDto>> GetChallengesByGroupIdAsync(int groupId);
+
+        public Task<short?> GetChallengeDurationAsync(int challengeId);
+
+        public Task<ProgressDto> GetChallengeProgressAsync(int challengeId);
     }
 }

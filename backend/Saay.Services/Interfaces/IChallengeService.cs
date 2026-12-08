@@ -13,5 +13,6 @@ namespace Saay.Services.Interfaces
         public Task<ChallengeDto> GetChallengeByIdAsync(int challengeId);
 
         public Task<List<ChallengeDto>> GetChallengesByGroupIdAsync(int groupId);
+        public Task<ProgressDto> GetChallengeProgressAsync(int challengeId);
     }
 }

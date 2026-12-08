@@ -15,7 +15,7 @@ namespace Saay.Infrastructure.DTOs.ChallengeDTOs
         public DateOnly StartDate { get; set; }
         public DateOnly EndDate { get; set; }
         public List<ParticipantDto> Participants { get; set; } = new List<ParticipantDto>();
-        public byte OverallProgress =>(byte) (Participants.Count > 0
+        public byte OverallProgress => (byte) (Participants.Count > 0
             ? (byte)Participants.Sum(p => p.Progress) / (byte)Participants.Count
             : 0);
     }

@@ -68,7 +68,7 @@ namespace Saay.Repository.Classes
 
         public async Task<bool> DoesGroupExist(int groupId) => await _context.Groups.AnyAsync(g => g.GroupId == groupId);
 
-        public async Task<GroupDto> GetGroupByIdAsync(int groupId) =>
+        public async Task<GroupDto> GetGroupByIdAsync(int groupId, int userId) =>
             await _context.Groups
             .Where(g => g.GroupId == groupId)
             .Select(g => new GroupDto
@@ -76,11 +76,13 @@ namespace Saay.Repository.Classes
                 GroupId = g.GroupId,
                 GroupName = g.Name,
                 GroupDescription = g.Description,
+                IsRequestedUserOwner = g.UsersGroups.Any(ug => ug.UserId == userId && ug.Role == 0),
                 Members = g.UsersGroups
                     .Select(member => new MemberDto
                     {
                         FullName = member.User.FirstName + " " + member.User.LastName,
                         ProfilePictureUrl = member.User.ProfilePictureUrl,
+                        Role = g.UsersGroups.Any(ug => ug.UserId == member.UserId && ug.Role == 0 && ug.GroupId == groupId) ? "Owner" : "Member",
                     })
                     .ToList(),
                 MembersCount = (byte)g.UsersGroups.Count,

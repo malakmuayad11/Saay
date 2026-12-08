@@ -25,5 +25,13 @@ namespace Saay.Repository.Classes
 
         public async Task<GroupInvitationToken?> GetGroupInvitationTokenAsync(string token) =>
             await _context.GroupInvitationTokens.SingleOrDefaultAsync(g => g.TokenHash == token);
+
+        public async Task<bool> HasPendingInvitationAsync(int userId, int groupId) =>
+        await _context.GroupInvitationTokens
+        .AnyAsync(g =>
+            g.UserId == userId &&
+            g.GroupId == groupId &&
+            g.ExpiresAt > DateTime.UtcNow &&
+            g.UsedAt == null);
     }
 }

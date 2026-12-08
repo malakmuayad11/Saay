@@ -18,6 +18,16 @@ namespace Saay.Services.Classes
             _userRepository = userRepository;
             _userGroupRepository = userGroupRepository;
         }
+
+        public async Task<List<ParticipantDto>> GetParticipantsByChallengeIdAsync(int challengeId)
+        {
+            if(!await _challengeService.DoesChallengeExistAsync(challengeId))
+            {
+                return null;
+            }
+            return await _userChallengeRepository.GetParticipantsByChallengeIdAsync(challengeId);
+        }
+
         public async Task<bool?> JoinChallenge(JoinChallengeDto joinChallengeDto)
         {
             if(!await _userRepository.DoesUserExist(joinChallengeDto.UserId))
