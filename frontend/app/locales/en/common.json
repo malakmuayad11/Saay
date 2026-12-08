@@ -141,7 +141,8 @@
     "success": "Operation completed successfully!",
     "delete": "Delete",
     "cancel": "Cancel",
-    "sending": "Sending..."
+    "sending": "Sending...",
+    "tryAgain": "Try Again"
   },
   "forgotPassword": {
     "steps": {
@@ -544,7 +545,7 @@
   },
   "groups": {
     "myGroups": "My Groups",
-    "createGroup": "Create Group",
+    "createGroup": "Create Group +",
     "loadingGroups": "Loading groups...",
     "noGroupsFound": "No groups found.",
     "modal": {
@@ -599,6 +600,15 @@
     "roles": {
       "Owner": "Owner",
       "Member": "Member"
+    },
+    "empty": {
+      "title": "You haven't joined groups yet!",
+      "description": "Start creating groups on Saay!"
+    },
+    "challengesEmpty": {
+      "title": "Every great achievement starts with a challenge!",
+      "description": "There are no challenges in this group yet. Start something meaningful together, set a goal, and motivate each other along the way.",
+      "action": "Create the First Challenge"
     }
   },
   "challenges": {

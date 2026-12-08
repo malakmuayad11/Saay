@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, redirect, useSearchParams } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { t } from "i18next";
 import Alert from "~/components/ui/Alert";
 import { confirm } from "~/services/api/auth";
@@ -18,6 +18,7 @@ const translations = {
 
 export default function TokenActionPage({ type }: TokenActionPageProps) {
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const [isConfirmed, setIsConfirmed] = useState<boolean | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -46,7 +47,7 @@ export default function TokenActionPage({ type }: TokenActionPageProps) {
       if (typeof result === "string") {
         setIsConfirmed(false);
         setError(result);
-        if (isInvitation) redirect("/signin");
+        if (isInvitation) navigate("/signin");
         return;
       }
 

@@ -140,10 +140,10 @@ export default function Group() {
             )}
           </div>
 
-          <ul>
+          <div>
             {activeTab === "members" &&
               group?.members.map((m) => (
-                <li key={m.userId} className="my-2 flex justify-between">
+                <div key={m.userId} className="my-2 flex justify-between">
                   <div className="flex gap-1">
                     <img
                       className="h-6 w-6 overflow-hidden rounded-full"
@@ -166,23 +166,63 @@ export default function Group() {
                       defaultValue: m.role,
                     })}
                   </Badge>
-                </li>
+                </div>
               ))}
 
             {activeTab === "challenges" &&
-              challenges.map((c) => (
-                <ChallengeCard
-                  key={c.challengeId}
-                  id={c.challengeId}
-                  title={c.title}
-                  startDate={c.startDate}
-                  endDate={c.endDate}
-                  description={c.description}
-                  participants={c.participants}
-                  overallProgress={c.overallProgress}
-                />
+              (challenges.length === 0 ? (
+                <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-gray-300 bg-gray-50/70 px-6 py-14 text-center dark:border-gray-700 dark:bg-gray-800/30">
+                  <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-brand-100 text-brand-600 dark:bg-brand-500/10 dark:text-brand-400">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-10 w-10"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={1.5}
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M9 12l2 2 4-4m5.618-4.016a11.955 11.955 0 01-8.618-3.484 11.955 11.955 0 01-8.618 3.484 12.002 12.002 0 00-.382 2.5c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-.847-.088-1.674-.382-2.5z"
+                      />
+                    </svg>
+                  </div>
+
+                  <h3 className="mb-2 text-xl font-semibold text-gray-800 dark:text-white">
+                    {t("groups.challengesEmpty.title")}
+                  </h3>
+
+                  <p className="mb-6 max-w-md text-sm leading-6 text-gray-500 dark:text-gray-400">
+                    {t("groups.challengesEmpty.description")}
+                  </p>
+
+                  {group?.isRequestedUserOwner && (
+                    <Button
+                      size="sm"
+                      onClick={() => setAddChallengeModalOpen(true)}
+                    >
+                      + {t("groups.challengesEmpty.action")}
+                    </Button>
+                  )}
+                </div>
+              ) : (
+                <div className="grid gap-4 md:grid-cols-2">
+                  {challenges.map((c) => (
+                    <ChallengeCard
+                      key={c.challengeId}
+                      id={c.challengeId}
+                      title={c.title}
+                      startDate={c.startDate}
+                      endDate={c.endDate}
+                      description={c.description}
+                      participants={c.participants}
+                      overallProgress={c.overallProgress}
+                    />
+                  ))}
+                </div>
               ))}
-          </ul>
+          </div>
 
           <AddChallengeModal
             isOpen={addChallengeModalOpen}

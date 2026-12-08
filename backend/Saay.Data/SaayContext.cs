@@ -397,7 +397,7 @@ public partial class SaayContext : DbContext
             entity.HasOne(e => e.Challenge)
                 .WithMany(c => c.UsersChallenges)
                 .HasForeignKey(e => e.ChallengeId)
-                .OnDelete(DeleteBehavior.NoAction)
+                .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("FK_UsersChallenges_Challenges");
         });
 
@@ -424,7 +424,7 @@ public partial class SaayContext : DbContext
             entity.HasOne(e => e.UserChallenge)
                 .WithMany(uc => uc.Logs)
                 .HasForeignKey(e => e.UserChallengeId)
-                .OnDelete(DeleteBehavior.NoAction)
+                .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("FK_UsersChallengesLogs_UsersChallenges");
         });
 
