@@ -12,7 +12,8 @@
     "settings": "Settings | Saay",
     "signin": "Sign In | Saay",
     "signup": "Sign Up | Saay",
-    "tasks": "Tasks | Saay"
+    "tasks": "Tasks | Saay",
+    "group": "{name} | Saay"
   },
   "landing": {
     "header": {
@@ -584,7 +585,77 @@
     "deleteWarning": "This action cannot be undone.",
     "deleteFailed": "Failed to delete the group.",
     "groupDeleted": "Group deleted successfully!",
-    "profilePictureAlt": "{{name}}'s profile picture"
+    "profilePictureAlt": "{name}'s profile picture",
+    "loading": "Loading...",
+    "backToGroups": "← Back to groups",
+    "challengeCount_one": "{count} challenge",
+    "challengeCount_other": "{count} challenges",
+    "tabs": {
+      "members": "Members",
+      "challenges": "Challenges"
+    },
+    "addChallenge": "Add Challenge",
+    "addMember": "Add member",
+    "roles": {
+      "Owner": "Owner",
+      "Member": "Member"
+    }
+  },
+  "challenges": {
+    "progress": "Progress",
+    "overallProgress": "Overall Progress",
+    "groupCompletionRate": "Group completion rate",
+    "overallCompletion": "Overall completion",
+    "pleaseWait": "Please wait...",
+    "markTodayCompleted": "Mark today as completed",
+    "joinChallenge": "Join Challenge",
+    "participants": "Participants",
+    "trackIndividualProgress": "Track individual progress",
+    "participantCount_one": "{count} Participant",
+    "participantCount_other": "{count} Participants",
+    "feedback": {
+      "success": "Success",
+      "error": "Error"
+    },
+    "success": {
+      "joined": "You have successfully joined the challenge!",
+      "completed": "Today's challenge has been completed successfully!"
+    },
+    "errors": {
+      "loginToJoin": "You must be logged in to join this challenge.",
+      "loginToComplete": "You must be logged in to complete this challenge.",
+      "participantsRefresh": "You joined successfully, but participants could not be refreshed.",
+      "general": "You already marked the challenge as completed. Come back tomorrow!"
+    },
+    "modal": {
+      "addTitle": "Add a New Challenge"
+    },
+    "fields": {
+      "title": "Challenge Title",
+      "description": "Description",
+      "startDate": "Start Date",
+      "endDate": "End Date"
+    },
+    "placeholders": {
+      "title": "Enter challenge title",
+      "description": "Describe your challenge..."
+    },
+    "validation": {
+      "required": "Challenge title is required.",
+      "maxLength": "Title must not exceed 100 characters and description must not exceed 200 characters.",
+      "requiredDates": "Please select both start and end dates.",
+      "futureStartDate": "Start date cannot be in the past.",
+      "invalidEndDate": "End date must be after the start date and cannot be today or in the past."
+    },
+    "alerts": {
+      "error": "Error",
+      "success": "Success",
+      "added": "Challenge added successfully!"
+    },
+    "buttons": {
+      "add": "Add Challenge",
+      "adding": "Adding..."
+    }
   },
   "aiChatbot": {
     "welcome": "Welcome to Saay Assistant. How can I help you today?",

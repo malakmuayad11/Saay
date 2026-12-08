@@ -67,12 +67,11 @@ export default function ChallengeCard({
       colors: ["#1a3a9a"],
     },
     stroke: { lineCap: "round" },
-    labels: ["Progress"],
+    labels: [t("challenges.progress")],
   };
 
   const currentUserId = useAuth()?.currentUserId;
   const [participantsState, setParticipantsState] = useState(participants);
-
   const [overallProgressState, setOverallProgressState] =
     useState(overallProgress);
 
@@ -93,7 +92,7 @@ export default function ChallengeCard({
     if (!currentUserId) {
       setFeedbackState({
         type: "error",
-        message: "You must be logged in to join this challenge.",
+        message: t("challenges.errors.loginToJoin"),
       });
       return;
     }
@@ -112,7 +111,7 @@ export default function ChallengeCard({
       if (typeof result === "string") {
         setFeedbackState({
           type: "error",
-          message: result,
+          message: t("challenges.errors.general"),
         });
         return;
       }
@@ -122,8 +121,7 @@ export default function ChallengeCard({
       if (typeof refreshedParticipants === "string") {
         setFeedbackState({
           type: "error",
-          message:
-            "You joined successfully, but participants could not be refreshed.",
+          message: t("challenges.errors.participantsRefresh"),
         });
         return;
       }
@@ -132,12 +130,12 @@ export default function ChallengeCard({
 
       setFeedbackState({
         type: "success",
-        message: "You have successfully joined the challenge!",
+        message: t("challenges.success.joined"),
       });
     } catch {
       setFeedbackState({
         type: "error",
-        message: "Something went wrong. Please try again.",
+        message: t("challenges.errors.general"),
       });
     } finally {
       setIsLoading(false);
@@ -149,7 +147,7 @@ export default function ChallengeCard({
     if (!currentUserId) {
       setFeedbackState({
         type: "error",
-        message: "You must be logged in to complete this challenge.",
+        message: t("challenges.errors.loginToComplete"),
       });
       return;
     }
@@ -163,7 +161,7 @@ export default function ChallengeCard({
       if (typeof result === "string") {
         setFeedbackState({
           type: "error",
-          message: result,
+          message: t("challenges.errors.general"),
         });
         return;
       }
@@ -179,12 +177,12 @@ export default function ChallengeCard({
 
       setFeedbackState({
         type: "success",
-        message: "Today's challenge has been completed successfully!",
+        message: t("challenges.success.completed"),
       });
     } catch {
       setFeedbackState({
         type: "error",
-        message: "Something went wrong. Please try again.",
+        message: t("challenges.errors.general"),
       });
     } finally {
       setIsLoading(false);
@@ -193,15 +191,12 @@ export default function ChallengeCard({
   }
 
   return (
-    <ComponentCard title={title} desc={description ?? ""} className="mb-2">
-      <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-gray-600 dark:text-gray-400">
-          {description}
-        </p>
-        <p className="text-xs text-gray-500 dark:text-gray-400">
-          {startDate} – {endDate}
-        </p>
-      </div>
+    <ComponentCard
+      title={title}
+      desc={`${startDate} – ${endDate}`}
+      className="mb-2"
+    >
+      <p className="text-sm text-gray-600 dark:text-gray-400">{description}</p>
 
       {/* Main content */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr]">
@@ -209,10 +204,10 @@ export default function ChallengeCard({
         <div className="flex flex-col rounded-xl border border-gray-200 p-5 dark:border-gray-800">
           <div className="mb-2">
             <h4 className="text-base font-semibold text-gray-800 dark:text-white">
-              Overall Progress
+              {t("challenges.overallProgress")}
             </h4>
             <p className="text-sm text-gray-500 dark:text-gray-400">
-              Group completion rate
+              {t("challenges.groupCompletionRate")}
             </p>
           </div>
 
@@ -227,7 +222,7 @@ export default function ChallengeCard({
             </div>
 
             <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-              Overall completion
+              {t("challenges.overallCompletion")}
             </p>
 
             <div className="mt-5 w-full">
@@ -245,10 +240,10 @@ export default function ChallengeCard({
                 }}
               >
                 {isLoading
-                  ? "Please wait..."
+                  ? t("challenges.pleaseWait")
                   : isCurrentUserParticipant
-                    ? "Mark today as completed"
-                    : "Join Challenge"}
+                    ? t("challenges.markTodayCompleted")
+                    : t("challenges.joinChallenge")}
               </Button>
             </div>
           </div>
@@ -259,15 +254,17 @@ export default function ChallengeCard({
           <div className="mb-5 flex items-center justify-between">
             <div>
               <h4 className="text-base font-semibold text-gray-800 dark:text-white">
-                Participants
+                {t("challenges.participants")}
               </h4>
               <p className="text-sm text-gray-500 dark:text-gray-400">
-                Track individual progress
+                {t("challenges.trackIndividualProgress")}
               </p>
             </div>
 
             <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300">
-              {participantsState.length} Participants
+              {t("challenges.participantCount", {
+                count: participantsState.length,
+              })}
             </span>
           </div>
 
@@ -276,7 +273,7 @@ export default function ChallengeCard({
               <div key={participant.userId} className="flex items-center gap-3">
                 {/* Avatar */}
                 <img
-                  className="w-6 h-6 overflow-hidden rounded-full"
+                  className="h-6 w-6 overflow-hidden rounded-full"
                   src={
                     participant.profilePictureUrl ??
                     "/assets/profile-picture-placeholder.png"
@@ -285,6 +282,7 @@ export default function ChallengeCard({
                     name: participant.fullName,
                   })}
                 />
+
                 {/* Name and progress */}
                 <div className="min-w-0 flex-1">
                   <div className="mb-2 flex items-center justify-between gap-2">
@@ -308,10 +306,15 @@ export default function ChallengeCard({
           </div>
         </div>
       </div>
+
       {feedbackState && (
         <Alert
           variant={feedbackState.type === "success" ? "success" : "error"}
-          title={feedbackState.type === "success" ? "Success" : "Error"}
+          title={
+            feedbackState.type === "success"
+              ? t("challenges.feedback.success")
+              : t("challenges.feedback.error")
+          }
           message={feedbackState.message}
         />
       )}

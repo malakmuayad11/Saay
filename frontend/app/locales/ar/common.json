@@ -12,7 +12,8 @@
     "settings": "الإعدادات | سعي",
     "signin": "تسجيل الدخول | سعي",
     "signup": "إنشاء حساب | سعي",
-    "tasks": "المهام | سعي"
+    "tasks": "المهام | سعي",
+    "group": "{name} | سعي"
   },
   "landing": {
     "header": {
@@ -529,7 +530,85 @@
     "deleteWarning": "لا يمكن التراجع عن هذا الإجراء.",
     "deleteFailed": "فشل حذف المجموعة.",
     "groupDeleted": "تم حذف المجموعة بنجاح!",
-    "profilePictureAlt": "الصورة الشخصية لـ {{name}}"
+    "profilePictureAlt": "الصورة الشخصية لـ {name}",
+    "loading": "جارٍ التحميل...",
+    "backToGroups": "➔ العودة إلى المجموعات",
+    "challengeCount_zero": "{count} تحديات",
+    "challengeCount_one": "تحدٍّ واحد",
+    "challengeCount_two": "تحديان",
+    "challengeCount_few": "{count} تحديات",
+    "challengeCount_many": "{count} تحديًا",
+    "challengeCount_other": "{count} تحدٍّ",
+    "tabs": {
+      "members": "الأعضاء",
+      "challenges": "التحديات"
+    },
+    "addChallenge": "إضافة تحدٍّ",
+    "addMember": "إضافة عضو",
+    "roles": {
+      "Owner": "المالك",
+      "Member": "عضو"
+    }
+  },
+  "challenges": {
+    "progress": "التقدم",
+    "overallProgress": "التقدم الإجمالي",
+    "groupCompletionRate": "معدل إنجاز المجموعة",
+    "overallCompletion": "نسبة الإنجاز الإجمالية",
+    "pleaseWait": "يرجى الانتظار...",
+    "markTodayCompleted": "تحديد تحدي اليوم كمكتمل",
+    "joinChallenge": "الانضمام إلى التحدي",
+    "participants": "المشاركون",
+    "trackIndividualProgress": "متابعة التقدم الفردي",
+    "participantCount_zero": "{count} مشاركين",
+    "participantCount_one": "مشارك واحد",
+    "participantCount_two": "مشاركان",
+    "participantCount_few": "{count} مشاركين",
+    "participantCount_many": "{count} مشاركًا",
+    "participantCount_other": "{count} مشارك",
+    "feedback": {
+      "success": "تم بنجاح",
+      "error": "خطأ"
+    },
+    "success": {
+      "joined": "لقد انضممت إلى التحدي بنجاح!",
+      "completed": "تم إكمال تحدي اليوم بنجاح!"
+    },
+    "errors": {
+      "loginToJoin": "يجب تسجيل الدخول للانضمام إلى هذا التحدي.",
+      "loginToComplete": "يجب تسجيل الدخول لإكمال هذا التحدي.",
+      "participantsRefresh": "تم انضمامك بنجاح، ولكن تعذر تحديث قائمة المشاركين.",
+      "general": "لقد أتممت التحدي اليوم بالفعل. قم بالمعاودة غدًا!"
+    },
+    "modal": {
+      "addTitle": "إضافة تحدٍّ جديد"
+    },
+    "fields": {
+      "title": "عنوان التحدي",
+      "description": "الوصف",
+      "startDate": "تاريخ البدء",
+      "endDate": "تاريخ الانتهاء"
+    },
+    "placeholders": {
+      "title": "أدخل عنوان التحدي",
+      "description": "اكتب وصفًا للتحدي..."
+    },
+    "validation": {
+      "required": "عنوان التحدي مطلوب.",
+      "maxLength": "يجب ألا يتجاوز العنوان 100 حرف والوصف 200 حرف.",
+      "requiredDates": "يرجى تحديد تاريخي البدء والانتهاء.",
+      "futureStartDate": "لا يمكن أن يكون تاريخ البدء في الماضي.",
+      "invalidEndDate": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء وألا يكون اليوم أو في الماضي."
+    },
+    "alerts": {
+      "error": "خطأ",
+      "success": "تم بنجاح",
+      "added": "تمت إضافة التحدي بنجاح!"
+    },
+    "buttons": {
+      "add": "إضافة التحدي",
+      "adding": "جارٍ الإضافة..."
+    }
   },
   "tasks": {
     "myTasks": "مهامي",
