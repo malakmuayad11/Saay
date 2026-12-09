@@ -207,7 +207,7 @@ export default function Group() {
                   )}
                 </div>
               ) : (
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-4">
                   {challenges.map((c) => (
                     <ChallengeCard
                       key={c.challengeId}

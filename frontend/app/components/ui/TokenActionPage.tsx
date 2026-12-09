@@ -47,7 +47,7 @@ export default function TokenActionPage({ type }: TokenActionPageProps) {
       if (typeof result === "string") {
         setIsConfirmed(false);
         setError(result);
-        if (isInvitation) navigate("/signin");
+        if (isInvitation) setTimeout(() => navigate("/signin"), 3000);
         return;
       }
 

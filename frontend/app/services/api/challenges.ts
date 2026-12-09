@@ -169,3 +169,35 @@ export async function markChallengeAsCompleted(
 
   return (await response.json()) as ProgressDto;
 }
+
+export async function getChallengeProgress(
+  challengeId: number,
+): Promise<ProgressDto | string> {
+  const url: URL = new URL(
+    `api/saay/challenges/progress/${challengeId}`,
+    Base_URL,
+  );
+
+  const options: RequestInit = {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  };
+
+  const response = await apiFetch(url, options);
+
+  if (typeof response === "string") {
+    return response;
+  }
+
+  if (response.status === 404) {
+    return "Challenge is not found";
+  }
+
+  if (!response.ok) {
+    return "An error occurred. Please try again later.";
+  }
+
+  return (await response.json()) as ProgressDto;
+}

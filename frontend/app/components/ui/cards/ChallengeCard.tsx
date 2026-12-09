@@ -6,13 +6,15 @@ import { t } from "i18next";
 import type { ParticipantDto } from "~/types/challenges/ParticipantDto";
 import { useAuth } from "~/context/AuthContext";
 import {
+  getChallengeProgress,
   getParticipantsByChallengeId,
   joinChallenge,
   markChallengeAsCompleted,
 } from "~/services/api/challenges";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getPassedDays } from "~/utils/calculations";
 import Alert from "../Alert";
+import Badge from "../Badge";
 
 type ChallengeCardProps = {
   id: number;
@@ -88,6 +90,8 @@ export default function ChallengeCard({
 
   const passedDays = Math.max(1, getPassedDays(startDate));
 
+  const isChallengeActive = new Date(endDate) > new Date();
+
   async function handleJoinChallenge() {
     if (!currentUserId) {
       setFeedbackState({
@@ -143,6 +147,29 @@ export default function ChallengeCard({
     }
   }
 
+  useEffect(() => {
+    let ignore = false;
+
+    async function getProgress() {
+      const result = await getChallengeProgress(id);
+
+      if (!ignore && typeof result !== "string") {
+        setParticipantsState((prev) =>
+          prev.map((participant, index) => ({
+            ...participant,
+            progress: result.participantsProgress[index],
+          })),
+        );
+      }
+    }
+
+    void getProgress();
+
+    return () => {
+      ignore = true;
+    };
+  }, [id, passedDays]);
+
   async function handleMarkChallengeAsCompleted() {
     if (!currentUserId) {
       setFeedbackState({
@@ -196,12 +223,30 @@ export default function ChallengeCard({
       desc={`${startDate} – ${endDate}`}
       className="mb-2"
     >
-      <p className="text-sm text-gray-600 dark:text-gray-400">{description}</p>
+      {feedbackState && (
+        <Alert
+          variant={feedbackState.type === "success" ? "success" : "error"}
+          title={
+            feedbackState.type === "success"
+              ? t("challenges.feedback.success")
+              : t("challenges.feedback.error")
+          }
+          message={feedbackState.message}
+        />
+      )}
+      <div className="flex justify-between">
+        <p className="text-sm text-gray-600 dark:text-gray-400">
+          {description}
+        </p>
+        <Badge color={isChallengeActive ? "success" : "dark"} size="md">
+          {isChallengeActive ? "Active" : "Ended"}
+        </Badge>
+      </div>
 
       {/* Main content */}
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+      <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr]">
         {/* Overall progress */}
-        <div className="flex flex-col rounded-xl border border-gray-200 p-5 dark:border-gray-800">
+        <div className="flex p-2 flex-col lg:border-r lg:border-gray-200 lg:dark:border-gray-800">
           <div className="mb-2">
             <h4 className="text-base font-semibold text-gray-800 dark:text-white">
               {t("challenges.overallProgress")}
@@ -230,7 +275,7 @@ export default function ChallengeCard({
                 size="md"
                 variant="primary"
                 className="h-11 w-full"
-                disabled={isLoading}
+                disabled={isChallengeActive ? isLoading : false}
                 onClick={() => {
                   if (isCurrentUserParticipant) {
                     void handleMarkChallengeAsCompleted();
@@ -250,7 +295,7 @@ export default function ChallengeCard({
         </div>
 
         {/* Participants */}
-        <div className="rounded-xl border border-gray-200 p-5 dark:border-gray-800">
+        <div className="p-4">
           <div className="mb-5 flex items-center justify-between">
             <div>
               <h4 className="text-base font-semibold text-gray-800 dark:text-white">
@@ -271,7 +316,6 @@ export default function ChallengeCard({
           <div className="space-y-5">
             {participantsState.map((participant) => (
               <div key={participant.userId} className="flex items-center gap-3">
-                {/* Avatar */}
                 <img
                   className="h-6 w-6 overflow-hidden rounded-full"
                   src={
@@ -283,7 +327,6 @@ export default function ChallengeCard({
                   })}
                 />
 
-                {/* Name and progress */}
                 <div className="min-w-0 flex-1">
                   <div className="mb-2 flex items-center justify-between gap-2">
                     <p className="truncate text-sm font-medium text-gray-800 dark:text-white">
@@ -306,18 +349,6 @@ export default function ChallengeCard({
           </div>
         </div>
       </div>
-
-      {feedbackState && (
-        <Alert
-          variant={feedbackState.type === "success" ? "success" : "error"}
-          title={
-            feedbackState.type === "success"
-              ? t("challenges.feedback.success")
-              : t("challenges.feedback.error")
-          }
-          message={feedbackState.message}
-        />
-      )}
     </ComponentCard>
   );
 }
