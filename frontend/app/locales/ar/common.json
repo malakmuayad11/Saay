@@ -13,6 +13,7 @@
     "signin": "تسجيل الدخول | سعي",
     "signup": "إنشاء حساب | سعي",
     "tasks": "المهام | سعي",
+    "calendar": "التقويم | سعي",
     "group": "{name} | سعي"
   },
   "landing": {
@@ -316,16 +317,13 @@
       "support": "الدعم",
       "others": "أخرى"
     },
-    "badges": {
-      "new": "جديد",
-      "pro": "pro"
-    },
     "items": {
       "dashboard": "الرئيسية",
       "tasks": "المهام",
       "goals": "الأهداف",
       "habits": "العادات",
-      "groups": "المجموعات"
+      "groups": "المجموعات",
+      "calendar": "التقويم"
     },
     "widget": {
       "title": "هل تحتاج إلى مساعدة في بناء نظامك؟",
@@ -673,6 +671,41 @@
     "addNewTask": "أضف مهمة جديدة",
     "add": "قم بالإضافة",
     "addSuccess": "تمت إضافة المهمة بنجاح!"
+  },
+  "calendar": {
+    "title": "التقويم",
+    "addEvent": "إضافة حدث +",
+    "defaultEventTitle": "حدث",
+    "newEventTitle": "حدث جديد",
+    "more": "{count} المزيد",
+    "errors": {
+      "invalidDateRange": "لا يمكن أن يكون تاريخ البداية بعد تاريخ النهاية.",
+      "invalidEventId": "معرّف الحدث غير صالح.",
+      "addFailed": "فشلت إضافة الحدث.",
+      "updateFailed": "فشل تحديث الحدث.",
+      "signInRequired": "يجب تسجيل الدخول لإضافة الحدث.",
+      "generic": "حدث خطأ غير متوقع."
+    },
+    "views": { "month": "شهري", "week": "أسبوعي", "year": "سنوي" },
+    "modal": {
+      "addTitle": "إضافة فعالية",
+      "editTitle": "تعديل الفعالية",
+      "description": "خطط لمناسباتك القادمة من خلال إضافة فعالية أو تعديلها لتنظيم وقتك.",
+      "eventTitle": "عنوان الفعالية",
+      "eventColor": "لون الفعالية",
+      "startDate": "أدخل تاريخ البداية",
+      "endDate": "أدخل تاريخ النهاية",
+      "close": "إغلاق",
+      "update": "حفظ التعديلات",
+      "add": "إضافة فعالية",
+      "errorTitle": "حدث خطأ",
+      "levels": {
+        "Primary": "أساسي",
+        "Success": "نجاح",
+        "Danger": "خطر",
+        "Warning": "تحذير"
+      }
+    }
   },
   "aiChatbot": {
     "welcome": "أهلًا بك في مساعد سعي! كيف يمكنني مساعدتك اليوم؟",

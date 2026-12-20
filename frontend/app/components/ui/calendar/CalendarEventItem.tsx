@@ -53,7 +53,7 @@ const CalendarEventItem: React.FC<CalendarEventItemProps> = ({ eventInfo }) => {
       <div
         dir="ltr"
         className={cn(
-          "event-fc-color flex h-full w-full flex-col justify-start overflow-hidden rounded-md p-1 transition-colors sm:rounded-lg sm:p-1.5",
+          "event-fc-color flex w-full min-w-0 items-center overflow-hidden rounded-md py-1 ps-1.5 pe-2 transition-colors sm:rounded-lg sm:py-1.5 sm:ps-2.5 sm:pe-3",
           colors.bg,
         )}
       >
@@ -91,7 +91,7 @@ const CalendarEventItem: React.FC<CalendarEventItemProps> = ({ eventInfo }) => {
     <div
       dir="ltr"
       className={cn(
-        "event-fc-color flex items-center rounded-md py-1 ps-1.5 pe-2 transition-colors sm:rounded-lg sm:py-1.5 sm:ps-2.5 sm:pe-3",
+        "event-fc-color flex w-full min-w-0 items-center overflow-hidden rounded-md py-1 ps-1.5 pe-2 transition-colors sm:rounded-lg sm:py-1.5 sm:ps-2.5 sm:pe-3",
         colors.bg,
       )}
     >
@@ -106,7 +106,11 @@ const CalendarEventItem: React.FC<CalendarEventItemProps> = ({ eventInfo }) => {
           {eventInfo.timeText}
         </div>
       )}
-      <div className="fc-event-title truncate p-0 text-[11px] font-medium text-gray-700 sm:text-xs dark:text-white">
+      <div
+        className={cn(
+          "fc-event-title min-w-0 truncate p-0 text-[11px] font-medium text-gray-700 sm:text-xs dark:text-white",
+        )}
+      >
         {eventInfo.event.title || ""}
       </div>
     </div>

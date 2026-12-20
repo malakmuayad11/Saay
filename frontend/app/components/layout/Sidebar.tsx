@@ -8,6 +8,7 @@ import {
   GoalIcon,
   HabitIcon,
   GroupsIcon,
+  CalendarIcon,
 } from "~/assets/icons";
 import { cn } from "~/utils";
 import SidebarWidget from "./SidebarWidget";
@@ -54,6 +55,12 @@ const navItems: NavItem[] = [
     name: "Tasks",
     key: "tasks",
     path: "/dashboard/tasks",
+  },
+  {
+    icon: <CalendarIcon fontSize={24} />,
+    name: "Calendar",
+    key: "calendar",
+    path: "/dashboard/calendar",
   },
   {
     icon: <GroupsIcon fontSize={24} />,

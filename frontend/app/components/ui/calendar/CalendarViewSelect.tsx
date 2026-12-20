@@ -2,6 +2,7 @@ import { useClickOutside } from "~/hooks/useClickOutside";
 import { cn } from "~/utils";
 import React, { useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 import { CALENDAR_VIEW_OPTIONS } from "./types";
 
 export interface CalendarViewSelectProps {
@@ -15,22 +16,34 @@ const CalendarViewSelect: React.FC<CalendarViewSelectProps> = ({
   onViewChange,
   portalNode,
 }) => {
+  const { t } = useTranslation();
+
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   useClickOutside(dropdownRef, () => setIsOpen(false));
 
+  const viewLabelKeys: Record<string, string> = {
+    dayGridMonth: "calendar.views.month",
+    dayGridWeek: "calendar.views.week",
+    multiMonthYear: "calendar.views.year",
+  };
+
+  const viewOptions = CALENDAR_VIEW_OPTIONS.map((view) => ({
+    ...view,
+    label: t(viewLabelKeys[view.key] ?? view.label),
+  }));
+
   const activeOption =
-    CALENDAR_VIEW_OPTIONS.find((v) => v.key === currentView) ||
-    CALENDAR_VIEW_OPTIONS.find((v) => v.key === "dayGridMonth") ||
-    CALENDAR_VIEW_OPTIONS[1];
+    viewOptions.find((view) => view.key === currentView) ||
+    viewOptions.find((view) => view.key === "dayGridMonth");
 
   const handleSelect = (viewKey: string) => {
     onViewChange(viewKey);
     setIsOpen(false);
   };
 
-  if (!portalNode) return null;
+  if (!portalNode || !activeOption) return null;
 
   return createPortal(
     <div className="calendar-view-dropdown relative" ref={dropdownRef}>
@@ -42,6 +55,7 @@ const CalendarViewSelect: React.FC<CalendarViewSelectProps> = ({
         aria-haspopup="listbox"
       >
         <span className="calendar-view-label">{activeOption.label}</span>
+
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="16"
@@ -64,11 +78,16 @@ const CalendarViewSelect: React.FC<CalendarViewSelectProps> = ({
       </button>
 
       {isOpen && (
-        <div className="calendar-view-menu absolute inset-e-0 z-50 mt-1.5 w-36 max-w-[calc(100vw-32px)] space-y-0.5 rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg sm:w-38 dark:border-gray-700 dark:bg-gray-900">
-          {CALENDAR_VIEW_OPTIONS.map((view) => (
+        <div
+          className="calendar-view-menu absolute inset-e-0 z-50 mt-1.5 w-36 max-w-[calc(100vw-32px)] space-y-0.5 rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg sm:w-38 dark:border-gray-700 dark:bg-gray-900"
+          role="listbox"
+        >
+          {viewOptions.map((view) => (
             <button
               key={view.key}
               type="button"
+              role="option"
+              aria-selected={currentView === view.key}
               data-view-key={view.key}
               onClick={() => handleSelect(view.key)}
               className={cn(

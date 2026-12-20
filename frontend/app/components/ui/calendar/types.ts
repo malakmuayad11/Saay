@@ -30,7 +30,5 @@ export const CALENDAR_EVENT_LEVELS: Record<CalendarEventLevel, string> = {
 export const CALENDAR_VIEW_OPTIONS: CalendarViewOption[] = [
   { key: "multiMonthYear", label: "Year" },
   { key: "dayGridMonth", label: "Month" },
-  { key: "timeGridWeek", label: "Week" },
-  { key: "timeGridDay", label: "Day" },
+  { key: "dayGridWeek", label: "Week" },
 ];
-

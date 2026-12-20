@@ -13,6 +13,7 @@
     "signin": "Sign In | Saay",
     "signup": "Sign Up | Saay",
     "tasks": "Tasks | Saay",
+    "calendar": "Calendar | Saay",
     "group": "{name} | Saay"
   },
   "landing": {
@@ -325,7 +326,8 @@
       "tasks": "Tasks",
       "goals": "Goals",
       "habits": "Habits",
-      "groups": "Groups"
+      "groups": "Groups",
+      "calendar": "Calendar"
     },
     "widget": {
       "title": "Need assistance with building your system?",
@@ -542,6 +544,45 @@
     "add": "Add the Task",
     "addSuccess": "Task is added successfully!",
     "adding": "Adding..."
+  },
+  "calendar": {
+    "title": "Calendar",
+    "addEvent": "Add Event +",
+    "defaultEventTitle": "Event",
+    "newEventTitle": "New Event",
+    "more": "{count} more",
+    "errors": {
+      "invalidDateRange": "The start date cannot be after the end date.",
+      "invalidEventId": "Invalid calendar event ID.",
+      "addFailed": "Failed to add calendar event.",
+      "updateFailed": "Failed to update calendar event.",
+      "signInRequired": "You must be signed in to add a calendar event.",
+      "generic": "Something went wrong."
+    },
+    "views": {
+      "month": "Month",
+      "week": "Week",
+      "year": "Year"
+    },
+    "modal": {
+      "addTitle": "Add Event",
+      "editTitle": "Edit Event",
+      "description": "Plan your next big moment: schedule or edit an event to stay on track.",
+      "eventTitle": "Event Title",
+      "eventColor": "Event Color",
+      "startDate": "Enter Start Date",
+      "endDate": "Enter End Date",
+      "close": "Close",
+      "update": "Update Changes",
+      "add": "Add Event",
+      "errorTitle": "Error Occurred",
+      "levels": {
+        "Primary": "Primary",
+        "Success": "Success",
+        "Danger": "Danger",
+        "Warning": "Warning"
+      }
+    }
   },
   "groups": {
     "myGroups": "My Groups",

@@ -1,11 +1,13 @@
 import { Modal } from "../modal/Modal";
 import { cn } from "~/utils";
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   CALENDAR_EVENT_LEVELS,
   type CalendarEvent,
   type EventFormData,
 } from "./types";
+import Alert from "../Alert";
 
 export interface CalendarEventModalProps {
   isOpen: boolean;
@@ -14,6 +16,7 @@ export interface CalendarEventModalProps {
   initialStartDate?: string;
   initialEndDate?: string;
   onSave: (data: EventFormData) => void;
+  errorMessage: string | null;
 }
 
 const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
@@ -23,7 +26,10 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
   initialStartDate = "",
   initialEndDate = "",
   onSave,
+  errorMessage,
 }) => {
+  const { t } = useTranslation();
+
   const [eventTitle, setEventTitle] = useState("");
   const [eventStartDate, setEventStartDate] = useState("");
   const [eventEndDate, setEventEndDate] = useState("");
@@ -32,18 +38,21 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
   useEffect(() => {
     if (selectedEvent) {
       setEventTitle((selectedEvent.title as string) || "");
+
       const startStr =
         typeof selectedEvent.start === "string"
           ? selectedEvent.start.split("T")[0]
           : selectedEvent.start instanceof Date
             ? selectedEvent.start.toISOString().split("T")[0]
             : "";
+
       const endStr =
         typeof selectedEvent.end === "string"
           ? selectedEvent.end.split("T")[0]
           : selectedEvent.end instanceof Date
             ? selectedEvent.end.toISOString().split("T")[0]
             : "";
+
       setEventStartDate(startStr);
       setEventEndDate(endStr || startStr);
       setEventLevel(selectedEvent.extendedProps?.calendar || "Primary");
@@ -57,8 +66,13 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
     const titleVal =
-      eventTitle.trim() || (selectedEvent ? "Event" : "New Event");
+      eventTitle.trim() ||
+      t(
+        selectedEvent ? "calendar.defaultEventTitle" : "calendar.newEventTitle",
+      );
+
     const startDateVal = eventStartDate;
     const endDateVal = eventEndDate || startDateVal;
     const levelVal = eventLevel || "Primary";
@@ -77,17 +91,27 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
       onClose={onClose}
       className="max-w-175 p-4 sm:p-6 lg:p-10"
     >
+      {errorMessage && (
+        <Alert
+          variant="error"
+          title={t("calendar.modal.errorTitle")}
+          message={errorMessage}
+        />
+      )}
+
       <form
         onSubmit={handleSubmit}
         className="flex custom-scrollbar flex-col overflow-y-auto px-1 sm:px-2"
       >
         <div>
           <h5 className="modal-title mb-2 text-theme-xl font-semibold text-gray-800 lg:text-2xl dark:text-white/90">
-            {selectedEvent ? "Edit Event" : "Add Event"}
+            {selectedEvent
+              ? t("calendar.modal.editTitle")
+              : t("calendar.modal.addTitle")}
           </h5>
+
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            Plan your next big moment: schedule or edit an event to stay on
-            track
+            {t("calendar.modal.description")}
           </p>
         </div>
 
@@ -97,8 +121,9 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
               htmlFor="event-title"
               className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400"
             >
-              Event Title
+              {t("calendar.modal.eventTitle")}
             </label>
+
             <input
               id="event-title"
               type="text"
@@ -110,8 +135,9 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
 
           <div>
             <label className="mb-4 block text-sm font-medium text-gray-700 dark:text-gray-400">
-              Event Color
+              {t("calendar.modal.eventColor")}
             </label>
+
             <div className="flex flex-wrap items-center gap-3 sm:gap-4">
               {Object.entries(CALENDAR_EVENT_LEVELS).map(([key, value]) => (
                 <div key={key} className="n-chk">
@@ -132,6 +158,7 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
                           checked={eventLevel === key}
                           onChange={() => setEventLevel(key)}
                         />
+
                         <span className="box me-2 flex h-5 w-5 items-center justify-center rounded-full border border-gray-300 dark:border-gray-700">
                           <span
                             className={cn(
@@ -141,7 +168,10 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
                           />
                         </span>
                       </span>
-                      {key}
+
+                      {t(`calendar.modal.levels.${key}`, {
+                        defaultValue: key,
+                      })}
                     </label>
                   </div>
                 </div>
@@ -154,8 +184,9 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
               htmlFor="event-start-date"
               className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400"
             >
-              Enter Start Date
+              {t("calendar.modal.startDate")}
             </label>
+
             <div className="relative">
               <input
                 id="event-start-date"
@@ -172,8 +203,9 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
               htmlFor="event-end-date"
               className="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400"
             >
-              Enter End Date
+              {t("calendar.modal.endDate")}
             </label>
+
             <div className="relative">
               <input
                 id="event-end-date"
@@ -192,8 +224,9 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
             type="button"
             className="modal-close-btn flex w-full justify-center rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 sm:w-auto dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-white/3"
           >
-            Close
+            {t("calendar.modal.close")}
           </button>
+
           <button
             type="submit"
             className={cn(
@@ -201,7 +234,9 @@ const CalendarEventModal: React.FC<CalendarEventModalProps> = ({
               selectedEvent ? "btn-update-event" : "btn-add-event",
             )}
           >
-            {selectedEvent ? "Update Changes" : "Add Event"}
+            {selectedEvent
+              ? t("calendar.modal.update")
+              : t("calendar.modal.add")}
           </button>
         </div>
       </form>

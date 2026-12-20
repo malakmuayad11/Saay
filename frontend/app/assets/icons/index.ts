@@ -27,6 +27,8 @@ import MenuIcon from "./menu.svg?react";
 import PauseIcon from "./pause.svg?react";
 import StartIcon from "./start.svg?react";
 import GroupsIcon from "./groups.svg?react";
+import ChevronRightIcon from "./chevron-right.svg?react";
+import BookmarkIcon from "./bookmark.svg?react";
 
 export {
   EyeIcon,
@@ -58,4 +60,6 @@ export {
   PauseIcon,
   StartIcon,
   GroupsIcon,
+  ChevronRightIcon,
+  BookmarkIcon,
 };

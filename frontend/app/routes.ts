@@ -16,6 +16,7 @@ export default [
     route("goals", "routes/goals.tsx"),
     route("tasks", "routes/tasks.tsx"),
     route("habits", "routes/habits.tsx"),
+    route("calendar", "routes/calendar.tsx"),
     route("groups", "routes/groups.tsx"),
     route("settings", "routes/settings.tsx"),
   ]),
