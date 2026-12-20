@@ -46,6 +46,8 @@ public partial class SaayContext : DbContext
 
     public virtual DbSet<UserChallengeLog> UsersChallengesLogs { get; set; }
 
+    public virtual DbSet<CalendarEvent> CalendarEvents { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<TaskCategory>(entity =>
@@ -426,6 +428,59 @@ public partial class SaayContext : DbContext
                 .HasForeignKey(e => e.UserChallengeId)
                 .OnDelete(DeleteBehavior.Cascade)
                 .HasConstraintName("FK_UsersChallengesLogs_UsersChallenges");
+        });
+
+        modelBuilder.Entity<CalendarEvent>(entity =>
+        {
+            entity.ToTable("CalendarEvents", table =>
+            {
+                table.HasCheckConstraint(
+                    "CK_CalendarEvents_Color",
+                    "[Color] BETWEEN 0 AND 4");
+
+                table.HasCheckConstraint(
+                    "CK_CalendarEvents_DateRange",
+                    "[EndDate] >= [StartDate]");
+            });
+
+            entity.HasKey(e => e.CalendarEventId)
+                .HasName("PK_CalendarEvents");
+
+            entity.Property(e => e.CalendarEventId)
+                .HasColumnName("CalendarEventID")
+                .ValueGeneratedOnAdd();
+
+            entity.Property(e => e.UserId)
+                .HasColumnName("UserID")
+                .IsRequired();
+
+            entity.Property(e => e.Title)
+                .HasMaxLength(150)
+                .IsRequired();
+
+            entity.Property(e => e.StartDate)
+                .HasColumnType("date")
+                .HasDefaultValueSql("CAST(GETDATE() AS DATE)")
+                .ValueGeneratedOnAdd();
+
+            entity.Property(e => e.EndDate)
+                .HasColumnType("date")
+                .HasDefaultValueSql("DATEADD(DAY, 1, CAST(GETDATE() AS DATE))")
+                .ValueGeneratedOnAdd();
+
+            entity.Property(e => e.Color)
+                .HasColumnType("tinyint")
+                .HasDefaultValue((byte)0)
+                .IsRequired();
+
+            entity.HasIndex(e => new { e.UserId, e.StartDate })
+                .HasDatabaseName("IX_CalendarEvents_UserID_StartDate");
+
+            entity.HasOne(e => e.User)
+                .WithMany(u => u.CalendarEvents)
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.Cascade)
+                .HasConstraintName("FK_CalendarEvents_Users");
         });
 
         OnModelCreatingPartial(modelBuilder);

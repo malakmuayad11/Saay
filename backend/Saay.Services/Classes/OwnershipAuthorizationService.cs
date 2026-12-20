@@ -16,7 +16,7 @@ namespace Saay.Services.Classes
         ClaimsPrincipal user,
         int resourceId)
         {
-            var result = await _authorizationService.AuthorizeAsync(
+            AuthorizationResult result = await _authorizationService.AuthorizeAsync(
                 user,
                 resourceId,
                 "UserOwner");
@@ -28,7 +28,7 @@ namespace Saay.Services.Classes
         ClaimsPrincipal user,
         string email)
         {
-            var result = await _authorizationService.AuthorizeAsync(
+            AuthorizationResult result = await _authorizationService.AuthorizeAsync(
                 user,
                 email,
                 "EmailOwner");
@@ -39,7 +39,7 @@ namespace Saay.Services.Classes
         ClaimsPrincipal user,
         int goalId)
         {
-            var result = await _authorizationService.AuthorizeAsync(
+            AuthorizationResult result = await _authorizationService.AuthorizeAsync(
                 user,
                 goalId,
                 "GoalOwner");
@@ -51,7 +51,7 @@ namespace Saay.Services.Classes
         ClaimsPrincipal user,
         int habitId)
         {
-            var result = await _authorizationService.AuthorizeAsync(
+            AuthorizationResult result = await _authorizationService.AuthorizeAsync(
                 user,
                 habitId,
                 "HabitOwner");
@@ -63,7 +63,7 @@ namespace Saay.Services.Classes
         ClaimsPrincipal user,
         int taskId)
         {
-            var result = await _authorizationService.AuthorizeAsync(
+            AuthorizationResult result = await _authorizationService.AuthorizeAsync(
                 user,
                 taskId,
                 "TaskOwner");
@@ -73,10 +73,19 @@ namespace Saay.Services.Classes
 
         public async Task<bool> IsGroupOwner(ClaimsPrincipal user, int groupId)
         {
-            var result = await _authorizationService.AuthorizeAsync(
+            AuthorizationResult result = await _authorizationService.AuthorizeAsync(
                 user,
                 groupId,
                 "GroupOwner");
+            return result.Succeeded;
+        }
+
+        public async Task<bool> IsCalendarEventOwner(ClaimsPrincipal user, int calendarEventId)
+        {
+            AuthorizationResult result = await _authorizationService.AuthorizeAsync(
+                user,
+                calendarEventId,
+                "CalendarEventOwner");
             return result.Succeeded;
         }
 

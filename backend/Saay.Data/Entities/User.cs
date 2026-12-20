@@ -29,4 +29,6 @@ public partial class User
     public virtual ICollection<UserGroup> UsersGroups { get; set; } = new List<UserGroup>();
 
     public virtual ICollection<UserChallenge> UsersChallenges { get; set; } = new List<UserChallenge>();
+
+    public virtual ICollection<CalendarEvent> CalendarEvents { get; set; } = new List<CalendarEvent>();
 }

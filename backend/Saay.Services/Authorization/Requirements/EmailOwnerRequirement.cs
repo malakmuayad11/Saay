@@ -2,7 +2,7 @@
 
 namespace Saay.Services.Authorization.Requirements
 {
-    internal class EmailOwnerRequirement : IAuthorizationRequirement
+    public class EmailOwnerRequirement : IAuthorizationRequirement
     {
     }
 }

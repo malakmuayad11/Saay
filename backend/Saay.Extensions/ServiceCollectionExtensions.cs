@@ -83,6 +83,7 @@ namespace Saay.Extensions
             services.AddScoped<IChallengeService, ChallengeService>();
             services.AddScoped<IUserChallengeService, UserChallengeService>();
             services.AddScoped<IUserChallengeLogService, UserChallengeLogService>();
+            services.AddScoped<ICalendarEventService, CalendarEventService>();
 
             return services;
         }
@@ -105,6 +106,7 @@ namespace Saay.Extensions
             services.AddScoped<IChallengeRepository, ChallengeRepository>();
             services.AddScoped<IUserChallengeRepository, UserChallengeRepository>();
             services.AddScoped<IUserChallengeLogRepository, UserChallengeLogRepository>();
+            services.AddScoped<ICalendarEventRepository, CalendarEventRepository>();
 
             return services;
         }
@@ -213,6 +215,13 @@ namespace Saay.Extensions
                     policy.Requirements.Add(new GroupOwnerRequirement()));
             });
             services.AddScoped<IAuthorizationHandler, GroupOwnerHandler>();
+
+            services.AddAuthorization(options =>
+            {
+                options.AddPolicy("CalendarEventOwner", policy =>
+                    policy.Requirements.Add(new CalendarEventOwnerRequirement()));
+            });
+            services.AddScoped<IAuthorizationHandler, CalendarEventOwnerHandler>();
 
             return services;
         }
