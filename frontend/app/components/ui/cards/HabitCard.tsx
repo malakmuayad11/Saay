@@ -84,7 +84,7 @@ export default function HabitCard({ habit, onHabitDelete }: HabitCardProps) {
 
   const progress = Math.min((completedDays / targetDuration) * 100, 100);
 
-  const isFinished = completedDays >= targetDuration;
+  const isFinished = passedDays >= targetDuration;
 
   return (
     <div className="relative rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/[0.03]">
@@ -130,7 +130,7 @@ export default function HabitCard({ habit, onHabitDelete }: HabitCardProps) {
 
             <p className="text-xs text-gray-500 dark:text-gray-400">
               {t("habits.card.dayOf", {
-                day: passedDays,
+                day: passedDays > targetDuration ? targetDuration : passedDays,
                 targetDuration,
               })}
             </p>
