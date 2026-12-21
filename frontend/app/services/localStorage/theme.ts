@@ -1,4 +1,4 @@
-import type { Theme } from "~/types/Theme";
+import type { Theme } from "~/types/themes/Theme";
 
 export function setLocalStorageTheme(theme: Theme) {
   localStorage.setItem("theme", theme);

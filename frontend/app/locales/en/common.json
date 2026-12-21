@@ -18,111 +18,152 @@
   },
   "landing": {
     "header": {
-      "home": "Saay home",
+      "home": "Saay Home",
       "mainNavigation": "Main navigation",
       "mobileNavigation": "Mobile navigation",
       "features": "Features",
       "howItWorks": "How it works",
-      "aiAssistant": "AI assistant",
+      "aiAssistant": "AI Assistant",
+      "preview": "Preview",
       "signIn": "Sign in",
       "getStarted": "Get started",
-      "free": "free",
-      "switchToLight": "Switch to light mode",
-      "switchToDark": "Switch to dark mode",
+      "free": " — It's free",
       "openMenu": "Open menu",
-      "closeMenu": "Close menu"
+      "closeMenu": "Close menu",
+      "switchToLight": "Switch to light mode",
+      "switchToDark": "Switch to dark mode"
     },
     "hero": {
-      "eyebrow": "A calmer way to make progress",
-      "titleFirst": "Make space for",
-      "titleHighlight": "what matters.",
-      "description": "Bring your tasks, goals, and habits together in one simple workspace. Find your focus, build consistency, and move forward with a little help from AI.",
-      "primaryCta": "Get started for free",
+      "eyebrow": "A more intentional way to manage your day",
+      "titleFirst": "Make room for what",
+      "titleHighlight": "matters most.",
+      "description": "Bring your tasks, goals, calendar, and personal growth together in one workspace. Plan your day, stay focused, and make consistent progress.",
+      "primaryCta": "Start your journey",
       "secondaryCta": "Explore features",
-      "tagline": "Your goals. Your pace. Your progress."
+      "tagline": "Your day, with more purpose."
     },
     "preview": {
       "workspace": "Your workspace",
-      "subtitle": "Monday, a fresh start",
+      "subtitle": "A little progress every day adds up.",
       "dashboard": "Dashboard",
-      "todayFocus": "Today's focus",
-      "focusDescription": "Small steps, meaningful progress.",
-      "taskCount": "3 of 4",
+      "todayFocus": "Today's tasks",
+      "focusDescription": "Keep your priorities in sight.",
+      "taskCount": "3 tasks",
       "tasks": {
-        "planWeek": "Plan the week",
-        "importantTask": "Work on an important task",
-        "learn": "Learn something new",
-        "review": "Review today's progress"
+        "planWeek": "Plan the week ahead",
+        "importantTask": "Complete an important task",
+        "learn": "Spend time learning",
+        "review": "Review your progress"
       },
       "categories": {
         "personal": "Personal",
         "work": "Work",
-        "growth": "Growth"
+        "growth": "Personal growth"
       },
-      "momentumTitle": "Keep your momentum",
-      "momentumDescription": "Every completed step counts.",
+      "momentumTitle": "Keep moving forward",
+      "momentumDescription": "Every completed task counts.",
       "goalProgress": "Goal progress",
       "thisMonth": "This month",
       "personalGrowth": "Personal growth",
-      "progressMessage": "You're making progress!",
+      "progressMessage": "You're making great progress!",
       "dailyHabits": "Daily habits",
       "readDaily": "Read daily",
       "readStreak": "5-day streak",
       "stayHydrated": "Stay hydrated",
-      "waterStreak": "8-day streak",
-      "aiName": "Saay AI",
-      "aiSubtitle": "Your planning companion",
-      "aiMessage": "\"Try breaking your goal into smaller steps. A little progress every day adds up!\"",
-      "closingLine": "A little more clarity. A little less overwhelm."
+      "waterStreak": "Daily goal",
+      "aiName": "Saay Assistant",
+      "aiSubtitle": "Your productivity companion",
+      "aiMessage": "A little planning today can make tomorrow easier. Keep focusing on what matters!",
+      "calendarTitle": "Your schedule",
+      "focusSession": "Focus session",
+      "focusStatus": "Ready",
+      "deepWork": "Deep work",
+      "focusDuration": "A focused session",
+      "challengeTitle": "Group challenge",
+      "challengeSubtitle": "Make progress together",
+      "challengeProgress": "Your progress",
+      "closingLine": "A clearer view of your day starts here."
     },
     "features": {
-      "eyebrow": "EVERYTHING IN ONE PLACE",
-      "heading": "Your life, a little more organized.",
-      "intro": "You don't need another complicated system. You need a space that helps you take the next step.",
+      "eyebrow": "WHAT YOU CAN DO",
+      "heading": "Everything you need to move forward",
+      "intro": "From planning your day to growing with others, Saay brings the pieces of your productivity journey together.",
       "tasks": {
-        "title": "Tasks that flow",
-        "description": "Organize your daily work, manage priorities, and turn a busy day into a clear plan."
+        "title": "Task Management",
+        "description": "Organize your daily tasks, set priorities, and keep track of what needs to get done."
       },
       "goals": {
-        "title": "Goals with direction",
-        "description": "Set meaningful goals, track your progress, and break big ambitions into achievable steps."
+        "title": "Goals & Tasks",
+        "description": "Connect everyday tasks to meaningful goals and keep track of your progress."
       },
       "habits": {
-        "title": "Habits that stick",
-        "description": "Build consistent routines, track your streaks, and celebrate the small wins that add up."
+        "title": "Build Better Habits",
+        "description": "Stay consistent with your daily routines and celebrate the small steps that lead to growth."
       },
       "ai": {
-        "title": "An AI assistant",
-        "description": "Think through your plans, ask questions, and get AI-powered guidance when you need it."
+        "title": "AI Assistant",
+        "description": "Get assistance as you organize your work and make progress toward your goals."
+      },
+      "calendar": {
+        "title": "Calendar & Events",
+        "description": "Organize your schedule, create events, and keep upcoming activities in view."
+      },
+      "focus": {
+        "title": "Focus Sessions",
+        "description": "Set aside dedicated time for focused work and make your sessions count."
+      },
+      "prayers": {
+        "title": "Prayer-Based Planning",
+        "description": "Organize your tasks around prayer times and bring more structure to your daily routine."
+      },
+      "groups": {
+        "title": "Groups",
+        "description": "Create groups, invite members, and build a shared space for working toward goals."
+      },
+      "challenges": {
+        "title": "Challenges",
+        "description": "Join challenges, record your progress, and stay motivated together."
       }
     },
     "steps": {
-      "eyebrow": "START WHERE YOU ARE",
-      "heading": "Progress isn't about doing everything. It's about knowing what comes next.",
-      "intro": "Saay gives your plans a home, helps you stay aware of your progress, and makes it easier to return to what matters most.",
-      "cta": "Find your focus",
+      "eyebrow": "A SIMPLE APPROACH",
+      "heading": "Turn your intentions into progress",
+      "intro": "A practical workflow to help you plan with clarity, focus on what matters, and see how far you've come.",
       "capture": {
-        "title": "Get everything out of your head",
-        "description": "Capture tasks, goals, and habits in one place."
+        "title": "Capture your tasks",
+        "description": "Bring your tasks and ideas together so nothing important gets overlooked."
       },
       "choose": {
-        "title": "Choose your next step",
-        "description": "Give your day direction without overcomplicating it."
+        "title": "Set your priorities",
+        "description": "Decide what matters most and connect your daily actions to your bigger goals."
       },
       "progress": {
-        "title": "Notice your progress",
-        "description": "Use your progress and AI guidance to keep moving."
-      }
+        "title": "Track your progress",
+        "description": "Build consistency, celebrate your achievements, and keep moving forward."
+      },
+      "plan": {
+        "title": "Plan your day",
+        "description": "Organize your tasks, goals, events, and prayer-based activities in one place."
+      },
+      "focus": {
+        "title": "Focus and take action",
+        "description": "Make time for focused sessions and stay connected through shared challenges."
+      },
+      "track": {
+        "title": "Track your progress",
+        "description": "Review your completed tasks, goal progress, and challenge participation."
+      },
+      "cta": "Get started"
     },
     "cta": {
-      "eyebrow": "Your next chapter starts here",
-      "heading": "Ready to make room for what matters?",
-      "description": "Start organizing your days, building better habits, and working toward goals that mean something to you.",
+      "eyebrow": "YOUR NEXT CHAPTER STARTS HERE",
+      "heading": "Ready to make every day count?",
+      "description": "Start organizing your time, focusing on your priorities, and making steady progress toward the things that matter.",
       "button": "Create your free account"
     },
     "footer": {
-      "tagline": "Make space for what matters.",
-      "signUp": "Sign up"
+      "tagline": "Make every day count.",
+      "signUp": "Create account"
     }
   },
   "common": {
@@ -793,6 +834,17 @@
     "title": "ERROR",
     "message": "We can’t seem to find the page you are looking for!",
     "backHome": "Back to Home Page"
+  },
+  "appearance": {
+    "title": "Appearance",
+    "color": "Accent Color",
+    "description": "Choose a color to personalize the look of your workspace.",
+    "colors": {
+      "brand": "Brand Blue",
+      "emerald": "Emerald",
+      "violet": "Violet"
+    },
+    "selectColor": "Select color} color"
   },
   "acceptInvitation": {
     "title": "You've Been Invited!",

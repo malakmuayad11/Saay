@@ -1,6 +1,5 @@
 import Label from "~/components/form/Label";
 import Input from "~/components/form/input/InputField";
-import Button from "../ui/button/Button";
 import { EyeCloseIcon, EyeIcon } from "~/assets/icons";
 import { useContext, useState } from "react";
 import { Link, useNavigate, useNavigation } from "react-router";
@@ -76,6 +75,7 @@ export default function SignInForm() {
   return (
     <>
       {navigation.state === "loading" && <Loading />}
+
       <div className="grid min-h-screen w-full grid-cols-1 dark:bg-gray-900 md:grid-cols-2">
         {/* Left section — Sign-in form */}
         <section className="flex items-center justify-center px-4 py-8 sm:px-6 lg:px-12">
@@ -173,7 +173,7 @@ export default function SignInForm() {
                 <div className="flex items-center justify-between">
                   <Link
                     to="/reset-password"
-                    className="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400"
+                    className="text-sm text-[#1a3a9a] hover:text-[#163287] dark:text-[#85a5e6] dark:hover:text-[#b4c8f1]"
                   >
                     {t("signin.forgotPassword")}
                   </Link>
@@ -181,9 +181,12 @@ export default function SignInForm() {
 
                 {/* Submit button */}
                 <div>
-                  <Button className="w-full" size="md" disabled={signingIn}>
+                  <button
+                    className="flex w-full items-center justify-center rounded-lg bg-[#1a3a9a] px-4 py-3 text-sm font-medium text-white shadow-theme-xs transition hover:bg-[#163287] disabled:cursor-not-allowed disabled:opacity-60"
+                    disabled={signingIn}
+                  >
                     {signingIn ? t("signin.signingIn") : t("signin.title")}
-                  </Button>
+                  </button>
                 </div>
               </div>
             </form>
@@ -194,7 +197,7 @@ export default function SignInForm() {
                 {t("signin.noAccount")}{" "}
                 <Link
                   to="/signup"
-                  className="text-brand-500 hover:text-brand-600 dark:text-brand-400"
+                  className="text-[#1a3a9a] hover:text-[#163287] dark:text-[#85a5e6] dark:hover:text-[#b4c8f1]"
                 >
                   {t("signUp.title")}
                 </Link>

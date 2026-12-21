@@ -27,10 +27,9 @@ export default function DropzoneComponent({
   const [previewImage, setPreviewImage] = useState<FileWithPreview | null>(
     null,
   );
+
   const { isOpen, openModal, closeModal } = useModal();
 
-  // Keep a ref always pointing at the latest files so the unmount cleanup
-  // can revoke all object URLs without needing `files` as a dependency.
   const filesRef = useRef<FileWithPreview[]>(files);
 
   useEffect(() => {
@@ -60,7 +59,6 @@ export default function DropzoneComponent({
       setPreviewImage(null);
       closeModal();
 
-      // Send the original File to the parent.
       onImageChange(file);
     },
     [closeModal, onImageChange],
@@ -90,9 +88,6 @@ export default function DropzoneComponent({
     setPreviewImage(null);
   };
 
-  // Revoke all object URLs only when the component unmounts to prevent memory leaks.
-  // Using an empty dependency array ensures cleanup does NOT run after every drop,
-  // which would revoke URLs immediately and break the preview images.
   useEffect(() => {
     return () => {
       filesRef.current.forEach((file) => {
@@ -122,11 +117,14 @@ export default function DropzoneComponent({
   const getBorderColor = () => {
     if (isDragReject)
       return "border-error-500 bg-error-50/60 dark:bg-error-950/20";
+
     if (isDragAccept)
-      return "border-brand-500 bg-brand-50/60 dark:bg-brand-950/20";
+      return "border-[#1a3a9a] bg-[#eaf0fc]/60 dark:border-[#527bd2] dark:bg-[#080f29]/20";
+
     if (isFocused)
-      return "border-brand-500 ring-2 ring-brand-500/20 bg-gray-50 dark:bg-gray-900";
-    return "border-gray-300 bg-gray-50 hover:border-brand-500 dark:border-gray-700 dark:bg-gray-900 dark:hover:border-brand-500";
+      return "border-[#1a3a9a] ring-2 ring-[#1a3a9a]/20 bg-gray-50 dark:border-[#527bd2] dark:bg-gray-900";
+
+    return "border-gray-300 bg-gray-50 hover:border-[#1a3a9a] dark:border-gray-700 dark:bg-gray-900 dark:hover:border-[#527bd2]";
   };
 
   const formatFileSize = (bytes: number) => {
@@ -142,7 +140,6 @@ export default function DropzoneComponent({
           {...getRootProps()}
           className={`relative flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed p-7 text-center outline-hidden transition-all duration-200 lg:p-10 ${getBorderColor()}`}
         >
-          {/* Hidden file input handled by react-dropzone */}
           <input {...getInputProps()} />
 
           <div className="flex flex-col items-center">
@@ -170,7 +167,7 @@ export default function DropzoneComponent({
             </p>
 
             {/* Action Prompt */}
-            <span className="text-theme-sm font-medium text-brand-500 underline hover:text-brand-600">
+            <span className="text-theme-sm font-medium text-[#1a3a9a] underline hover:text-[#163287] dark:text-[#85a5e6] dark:hover:text-[#b4c8f1]">
               {t("dropzone.actions.browseImage")}
             </span>
           </div>

@@ -8,6 +8,7 @@ import { useLoaderData } from "react-router";
 import { useState } from "react";
 import type { UserDto } from "~/types/users/UserDto";
 import { t } from "i18next";
+import Theme from "~/components/settings/Theme";
 
 export const meta = () => [{ title: t("routes.settings") }];
 
@@ -61,6 +62,7 @@ export default function Settings() {
               profilePictureUrl={userState?.profilePictureUrl}
               onDataUpdated={handleDataUpdate}
             />
+            <Theme />
             <Security />
             <DangerZone />
           </div>

@@ -16,6 +16,8 @@ export const meta = () => [{ title: "Saay | Sign Up" }];
 
 export default function SignUpForm() {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);
 
@@ -39,9 +41,6 @@ export default function SignUpForm() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [signingUp, setSigningUp] = useState(false);
-
-  const theme = useTheme().theme;
-  const navigate = useNavigate();
 
   function validateFields(): boolean {
     const isFirstNameValid =
@@ -264,7 +263,9 @@ export default function SignUpForm() {
                         ? t("signUp.hidePassword")
                         : t("signUp.showPassword")
                     }
-                    className={`absolute inset-e-4 top-1/2 z-30  ${passwordValid ? "-translate-y-1/2" : "-translate-y-4/3"} cursor-pointer`}
+                    className={`absolute inset-e-4 top-1/2 z-30 ${
+                      passwordValid ? "-translate-y-1/2" : "-translate-y-4/3"
+                    } cursor-pointer`}
                   >
                     {showPassword ? (
                       <EyeIcon className="size-5 fill-gray-500 dark:fill-gray-400" />
@@ -311,7 +312,11 @@ export default function SignUpForm() {
                         ? t("signUp.hidePassword")
                         : t("signUp.showPassword")
                     }
-                    className={`absolute inset-e-4 top-1/2 z-30  ${confirmPasswordValid ? "-translate-y-1/2" : "translate-y-[-110%]"} cursor-pointer`}
+                    className={`absolute inset-e-4 top-1/2 z-30 ${
+                      confirmPasswordValid
+                        ? "-translate-y-1/2"
+                        : "translate-y-[-110%]"
+                    } cursor-pointer`}
                   >
                     {showPassword ? (
                       <EyeIcon className="size-5 fill-gray-500 dark:fill-gray-400" />
@@ -333,7 +338,7 @@ export default function SignUpForm() {
                 <button
                   type="submit"
                   disabled={signingUp}
-                  className="flex w-full items-center justify-center rounded-lg bg-brand-500 px-4 py-3 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex w-full items-center justify-center rounded-lg bg-[#1a3a9a] px-4 py-3 text-sm font-medium text-white shadow-theme-xs transition hover:bg-[#163287] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {signingUp ? t("signUp.signingUp") : t("signUp.submit")}
                 </button>
@@ -347,7 +352,7 @@ export default function SignUpForm() {
               {t("signUp.existingAccount")}{" "}
               <Link
                 to="/signin"
-                className="text-brand-500 hover:text-brand-600 dark:text-brand-400"
+                className="text-[#1a3a9a] hover:text-[#163287]"
               >
                 {t("signUp.signIn")}
               </Link>

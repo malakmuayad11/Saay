@@ -1,6 +1,7 @@
 import type { ApexOptions } from "apexcharts";
 import ReactApexChart from "react-apexcharts";
 import { useTranslation } from "react-i18next";
+import { useTheme } from "~/context/ThemeContext";
 
 type TodayTaskProgressProps = {
   progress: number;
@@ -19,8 +20,23 @@ export default function TodayTasksProgress({
 
   const series = [progress];
 
+  const { color } = useTheme();
+
+  const chartColor = (() => {
+    switch (color) {
+      case "brand":
+        return "#1a3a9a";
+      case "emerald":
+        return "#12b76a";
+      case "violet":
+        return "#7a5af8";
+      default:
+        return "#1a3a9a";
+    }
+  })();
+
   const options: ApexOptions = {
-    colors: ["#1a3a9a"],
+    colors: [chartColor],
     chart: {
       fontFamily: "Outfit, sans-serif",
       type: "radialBar",
@@ -49,7 +65,7 @@ export default function TodayTasksProgress({
             fontSize: "36px",
             fontWeight: "600",
             offsetY: -35,
-            color: "#1a3a9a",
+            color: chartColor,
             formatter: function (val) {
               return val + "%";
             },
@@ -59,7 +75,7 @@ export default function TodayTasksProgress({
     },
     fill: {
       type: "solid",
-      colors: ["#1a3a9a"],
+      colors: [chartColor],
     },
     stroke: {
       lineCap: "round",

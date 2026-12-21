@@ -15,6 +15,7 @@ import { useEffect, useState } from "react";
 import { getPassedDays } from "~/utils/calculations";
 import Alert from "../Alert";
 import Badge from "../Badge";
+import { useTheme } from "~/context/ThemeContext";
 
 type ChallengeCardProps = {
   id: number;
@@ -35,8 +36,22 @@ export default function ChallengeCard({
   participants,
   overallProgress,
 }: ChallengeCardProps) {
+  const { color } = useTheme();
+
+  const chartColor = (() => {
+    switch (color) {
+      case "brand":
+        return "#1a3a9a";
+      case "emerald":
+        return "#12b76a";
+      case "violet":
+        return "#7a5af8";
+      default:
+        return "#1a3a9a";
+    }
+  })();
   const options: ApexOptions = {
-    colors: ["#1a3a9a"],
+    colors: [chartColor],
     chart: {
       fontFamily: "Outfit, sans-serif",
       type: "radialBar",
@@ -58,7 +73,7 @@ export default function ChallengeCard({
             fontSize: "34px",
             fontWeight: "600",
             offsetY: -10,
-            color: "#1a3a9a",
+            color: chartColor,
             formatter: (val) => `${val}%`,
           },
         },
@@ -66,7 +81,7 @@ export default function ChallengeCard({
     },
     fill: {
       type: "solid",
-      colors: ["#1a3a9a"],
+      colors: [chartColor],
     },
     stroke: { lineCap: "round" },
     labels: [t("challenges.progress")],

@@ -7,6 +7,7 @@ import { cn } from "~/utils";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { useTheme } from "~/context/ThemeContext";
 
 type HeaderProps = {
   onLogout: (logoutResult: boolean) => void;
@@ -16,6 +17,7 @@ const Header: React.FC<HeaderProps> = ({ onLogout }: HeaderProps) => {
   const { t } = useTranslation("header");
   const inputRef = useRef<HTMLInputElement>(null);
   const [isApplicationMenuOpen, setApplicationMenuOpen] = useState(false);
+  const color = useTheme().color;
 
   const { isMobileOpen, toggleSidebar, toggleMobileSidebar } = useSidebar();
 
@@ -95,7 +97,13 @@ const Header: React.FC<HeaderProps> = ({ onLogout }: HeaderProps) => {
           <Link to="/" className="xl:hidden">
             <img
               className="dark:hidden"
-              src="/assets/logo.png"
+              src={
+                color === "brand"
+                  ? "/assets/logo.png"
+                  : color === "emerald"
+                    ? "/assets/logo-emerald.png"
+                    : "/assets/logo-violet.png"
+              }
               alt="Logo"
               loading="eager"
               width={50}

@@ -81,6 +81,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onButtonClick }) => {
   const { t } = useTranslation();
   const location = useLocation();
   const theme = useTheme().theme;
+  const color = useTheme().color;
 
   const [openSubmenu, setOpenSubmenu] = useState<{
     type: "main";
@@ -207,7 +208,7 @@ const Sidebar: React.FC<SidebarProps> = ({ onButtonClick }) => {
                 >
                   <span className="menu-item-icon-size">
                     <span
-                      className={active ? "text-[#527bd2]" : "text-[#64748b]"}
+                      className={active ? "text-brand-500" : "text-[#64748b]"}
                     >
                       {nav.icon}
                     </span>
@@ -314,7 +315,13 @@ const Sidebar: React.FC<SidebarProps> = ({ onButtonClick }) => {
         <Link to="/">
           <img
             src={
-              theme === "dark" ? "/assets/logo-dark.png" : "/assets/logo.png"
+              theme === "dark"
+                ? "/assets/logo-dark.png"
+                : color === "brand"
+                  ? "/assets/logo.png"
+                  : color === "emerald"
+                    ? "/assets/logo-emerald.png"
+                    : "/assets/logo-violet.png"
             }
             alt="Saay logo"
             width={isSidebarExpanded ? 170 : 32}
