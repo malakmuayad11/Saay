@@ -1,6 +1,8 @@
 # ☑️ Saay | سعي
 
-Saay is a full-stack productivity website for organizing everyday tasks, setting personal goals, and building lasting habits. It includes an interactive dashboard, account management, and an AI productivity assistant. The frontend is built with React, TypeScript, and React Router; the backend is an ASP.NET Core Web API backed by SQL Server.
+Saay is a full-stack productivity website designed to help users organize their everyday tasks, set personal goals, build lasting habits, and make meaningful progress. It brings task management, calendar scheduling, focus sessions, prayer-based planning, and collaborative challenges together in one workspace. Saay also includes an interactive dashboard, account management, and an AI productivity assistant.
+
+The frontend is built with React, TypeScript, and React Router; the backend is an ASP.NET Core Web API backed by SQL Server.
 
 ## 🚀 Live Demo
 
@@ -14,11 +16,17 @@ Explore Saay directly in your browser:
 - 👤 Create an account, sign in, confirm an email address, and reset a password.
 - ✅ Create, update, delete, and complete tasks; view task lists by date and track progress.
 - 🎯 Create and manage goals, including their categories and completion status.
+- 🔗 Link tasks to personal goals and connect everyday activities to larger objectives.
 - 🔁 Create habits, set a target duration, and log daily progress.
 - 📊 View dashboard summaries and progress for tasks and goals.
-- 🗓️ View scheduled items in calendar views.
+- 🗓️ Manage calendar events and view scheduled activities through interactive calendar views.
+- ⏱️ Use focus sessions to dedicate time to important tasks and improve concentration.
+- 🕌 Organize tasks around prayer times for a more structured daily routine.
+- 👥 Create and manage groups, invite members, and collaborate with others.
+- 🏆 Create and participate in group challenges, record daily progress, and track challenge completion.
 - 🤖 Ask the built-in AI assistant for practical help with planning, goals, habits, and productivity.
 - 🖼️ Add a profile picture and manage account and security settings.
+- 🎨 Customize the application accent color.
 - 🌙 Switch between light and dark themes.
 - 🌐 Use English or Arabic, including right-to-left (RTL) layout for Arabic.
 - 📱 Use a responsive interface designed for different screen sizes.
@@ -46,6 +54,7 @@ Explore Saay directly in your browser:
 - MailKit for Gmail SMTP
 - Groq API for AI chat
 - ImgBB API for profile-picture uploads
+- Aladhan Prayer Times API integration using `HttpClient` and `System.Text.Json`
 
 ## 🏗️ Project Structure
 
@@ -79,6 +88,7 @@ External services are used for selected capabilities:
 - **Gmail SMTP** sends account confirmation and password-reset messages. Configure `EmailFrom` and `AuthenticationPassword`.
 - **Groq** powers AI chat. Configure `Groq_API_KEY` and `Model`.
 - **ImgBB** stores uploaded profile pictures. Configure `ImgBB_API_Key`.
+- **Aladhan API** retrieves daily prayer timings based on the user's geographical coordinates and selected date, using the Umm Al-Qura calculation method (method 3). Saay also calculates Dhuha time as 20 minutes after sunrise.
 
 ## 📸 Screenshots
 
@@ -90,6 +100,15 @@ External services are used for selected capabilities:
 ### Task Management
 
 ![Task Managment](./screenshots/tasks.png)
+![Task Managment-2](./screenshots/tasks-2.png)
+
+### Calendar
+
+![Calendar](./screenshots/calendar.png)
+
+### Groups
+
+![Groups](./screenshots/groups.png)
 
 ### Goal Management
 
