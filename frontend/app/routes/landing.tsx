@@ -132,6 +132,11 @@ export default function LandingPage() {
     },
   ];
 
+  const weekDays =
+    language === "en"
+      ? ["M", "T", "W", "T", "F", "S", "S"]
+      : ["ن", "ث", "ر", "خ", "ج", "س", "ح"];
+
   return (
     <main
       dir={dir}
@@ -434,7 +439,7 @@ export default function LandingPage() {
                       <CalendarIcon width="18" height="18" />
                     </div>
                     <div className="mt-4 grid grid-cols-7 gap-2 text-center">
-                      {["M", "T", "W", "T", "F", "S", "S"].map((day, index) => (
+                      {weekDays.map((day, index) => (
                         <div key={`${day}-${index}`} className="space-y-2">
                           <p className={`text-[10px] ${muted}`}>{day}</p>
                           <span
